@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhi & Mou | Wedding Celebrations</title>
+    <!-- Google Fonts for Bengali Elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+           CSS VARIABLES & THEMES
+        ========================================================= */
+        :root {
+            /* Light Theme Palette (Warm Crimson & Antique Gold) */
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f4ece1;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-primary: #2d1a1e;
+            --text-muted: #6b5559;
+            --accent-gold: #c69214;
+            --accent-crimson: #800020;
+            --border-color: #e5d5c0;
+            --shadow: 0 10px 30px rgba(128, 0, 32, 0.08);
+            --overlay-bg: rgba(20, 10, 12, 0.92);
+            --bg-overlay: rgba(253, 251, 247, 0.4);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Palette (Deep Velvet Maroon & Glowing Gold) */
+            --bg-primary: #12090b;
+            --bg-secondary: #1c0f13;
+            --card-bg: rgba(38, 22, 26, 0.92);
+            --text-primary: #f8edeb;
+            --text-muted: #d1b4b9;
+            --accent-gold: #e5b23e;
+            --accent-crimson: #d93856;
+            --border-color: #3d242a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --overlay-bg: rgba(0, 0, 0, 0.5);
+            --bg-overlay: rgba(18, 9, 11, 0.88);
+        }
+
+        /* =========================================================
+           BASE STYLES
+        ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('./images/BG/bg.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation & Theme Toggle */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(18, 9, 11, 0.85);
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-crimson);
+            letter-spacing: 1px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-gold);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 1.5rem 4rem;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(244, 236, 225, 0.6) 0%, transparent 70%);
+        }
+
+        [data-theme="dark"] .hero {
+            background: radial-gradient(circle at center, rgba(28, 15, 19, 0.6) 0%, transparent 70%);
+        }
+
+        .couple-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            color: var(--accent-crimson);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .sub-heading {
+            font-family: 'Cinzel Decorative', serif;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .motif-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 1.5rem 0;
+            color: var(--accent-gold);
+        }
+
+        .motif-divider::before, .motif-divider::after {
+            content: "";
+            height: 1px;
+            width: 80px;
+            background: var(--accent-gold);
+            opacity: 0.5;
+        }
+
+        /* Section Wrappers */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--accent-crimson);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* Grid Layout & Equal Aspect Ratio Images */
+        .ritual-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .img-container {
+            position: relative;
+            width: 100%;
+            /* Fixed Aspect Ratio 4:3 for uniform gallery */
+            aspect-ratio: 4 / 3;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary); /* Placeholder state */
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, opacity 0.3s ease;
+        }
+
+        .img-container:hover img {
+            transform: scale(1.06);
+        }
+
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 60%);
+            opacity: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .img-container:hover .img-overlay {
+            opacity: 1;
+        }
+
+        .overlay-icon {
+            color: #ffffff;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        /* View More Extra Items & Animation */
+        .more-photos {
+            display: none;
+            grid-column: 1 / -1;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .more-photos.expanded {
+            display: grid;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .view-more-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .view-more-btn {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-crimson);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .view-more-btn:hover {
+            background: var(--accent-crimson);
+            color: #ffffff;
+            border-color: var(--accent-crimson);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="dark"] .view-more-btn {
+            color: var(--accent-gold);
+        }
+
+        [data-theme="dark"] .view-more-btn:hover {
+            background: var(--accent-gold);
+            color: #12090b;
+        }
+
+        /* Lightbox Modal (Zoom & Close) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--overlay-bg);
+            z-index: 2000;
+            padding: 2rem 1rem;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .lightbox.active {
+            display: flex;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox-img.zoomed {
+            transform: scale(1.5);
+            cursor: zoom-out;
+        }
+
+        .lightbox-controls {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .lightbox-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .lightbox-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(244, 236, 225, 0.85);
+            backdrop-filter: blur(8px);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        [data-theme="dark"] footer {
+            background: rgba(28, 15, 19, 0.85);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem;
+            }
+            .ritual-card {
+                padding: 1.25rem;
+            }
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.8rem;
+            }
+            .more-photos {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-logo">A & M</div>
+        <button class="theme-toggle" id="themeToggleBtn">
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Dark Theme</span>
+        </button>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <h1 class="couple-names">Abhi & Mou</h1>
+        <p class="sub-heading">We Are Getting Married</p>
+        <div class="motif-divider">
+            <span>❖</span>
+            <span>❀</span>
+            <span>❖</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Capturing the blissful moments of our traditional Bengali rituals</p>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container">
+
+        <!-- Field 1: Ashirbad & Paka Kotha -->
+        <section class="ritual-card">
+            <div class="section-header">
+                <h2 class="section-title">Ashirbad & Paka Kotha</h2>
+                <p class="section-desc">The formal announcement and blessing ceremony where elders shower love, gold, and rice-durba grass for a prosperous future.</p>
+            </div>
+            <div class="image-grid">
+                <!-- Initial 3 visible photos load immediately -->
+                <div class="img-container" onclick="openLightbox(this)">
+                    <img src="images/ashirbad/ashirbad%20(1).webp" alt="Ashirbad moment 1" loading="eager" decoding="async">
+                    <div class="img-overlay">
+                        <span class="overlay-icon">🔍 Tap to Zoom</span>
+                    </div>
+                </div>
+                <div class="img-container" onclick="openLightbox(this)">
+                    <img src="images/ashirbad/ashirbad%20(2).webp" alt="Ashirbad moment 2" loading="eager" decoding="async">
+                    <div class="img-overlay">
+                        <span class="overlay-icon">🔍 Tap to Zoom</span>
+                    </div>
+                </div>
+                <div class="img-container" onclick="openLightbox(this)">
+                    <img src="images/ashirbad/ashirbad%20(3).webp" alt="Ashirbad moment 3" loading="eager" decoding="async">
+                    <div class="img-overlay">
+                        <span class="overlay-icon">🔍 Tap to Zoom</span>
+                    </div>
+                </div>
+
+                <!-- Hidden photos use data-src to prevent downloading until expanded -->
+                <div class="more-photos" id="more-ashirbad">
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(4).webp" alt="Ashirbad moment 4" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(5).webp" alt="Ashirbad moment 5" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(6).webp" alt="Ashirbad moment 6" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(7).webp" alt="Ashirbad moment 7" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(8).webp" alt="Ashirbad moment 8" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(9).webp" alt="Ashirbad moment 9" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(10).webp" alt="Ashirbad moment 10" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(11).webp" alt="Ashirbad moment 11" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(12).webp" alt="Ashirbad moment 12" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(13).webp" alt="Ashirbad moment 13" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(14).webp" alt="Ashirbad moment 14" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(15).webp" alt="Ashirbad moment 15" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(16).webp" alt="Ashirbad moment 16" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(17).webp" alt="Ashirbad moment 17" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(18).webp" alt="Ashirbad moment 18" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(19).webp" alt="Ashirbad moment 19" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(20).webp" alt="Ashirbad moment 20" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(21).webp" alt="Ashirbad moment 21" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(22).webp" alt="Ashirbad moment 22" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(23).webp" alt="Ashirbad moment 23" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(24).webp" alt="Ashirbad moment 24" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(25).webp" alt="Ashirbad moment 25" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(26).webp" alt="Ashirbad moment 26" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(27).webp" alt="Ashirbad moment 27" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(28).webp" alt="Ashirbad moment 28" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(29).webp" alt="Ashirbad moment 29" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(30).webp" alt="Ashirbad moment 30" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(31).webp" alt="Ashirbad moment 31" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(32).webp" alt="Ashirbad moment 32" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(33).webp" alt="Ashirbad moment 33" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(34).webp" alt="Ashirbad moment 34" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(35).webp" alt="Ashirbad moment 35" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(36).webp" alt="Ashirbad moment 36" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(37).webp" alt="Ashirbad moment 37" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(38).webp" alt="Ashirbad moment 38" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(39).webp" alt="Ashirbad moment 39" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(40).webp" alt="Ashirbad moment 40" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(41).webp" alt="Ashirbad moment 41" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(42).webp" alt="Ashirbad moment 42" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(43).webp" alt="Ashirbad moment 43" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(44).webp" alt="Ashirbad moment 44" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(45).webp" alt="Ashirbad moment 45" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(46).webp" alt="Ashirbad moment 46" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                </div>
+            </div>
+
+            <div class="view-more-container">
+                <button class="view-more-btn" onclick="toggleViewMore('more-ashirbad', this)">View More Photos</button>
+            </div>
+        </section>
+
+        <!-- Field 2: Ring Ceremony -->
+        <section class="ritual-card">
+            <div class="section-header">
+                <h2 class="section-title">Ring Ceremony</h2>
+                <p class="section-desc">Exchanging rings as a token of love and commitment, surrounded by smiles, music, and celebration.</p>
+            </div>
+            <div class="image-grid">
+                <div class="img-container" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=800" alt="Exchange of rings" loading="lazy" decoding="async">
+                    <div class="img-overlay">
+                        <span class="overlay-icon">🔍 Tap to Zoom</span>
+                    </div>
+                </div>
+                <div class="img-container" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80&w=800" alt="Celebration decor and rings detail" loading="lazy" decoding="async">
+                    <div class="img-overlay">
+                        <span class="overlay-icon">🔍 Tap to Zoom</span>
+                    </div>
+                </div>
+                <div class="img-container" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=800" alt="Joyful moments together" loading="lazy" decoding="async">
+                    <div class="img-overlay">
+                        <span class="overlay-icon">🔍 Tap to Zoom</span>
+                    </div>
+                </div>
+
+                <!-- Hidden Photos for View More -->
+                <div class="more-photos" id="more-ring">
+                    <div class="img-container" onclick="openLightbox(this)">
+                        <img data-src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" alt="Stage lights and celebration" decoding="async">
+                        <div class="img-overlay">
+                            <span class="overlay-icon">🔍 Tap to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="img-container" onclick="openLightbox(this)">
+                        <img data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&q=80&w=800" alt="Couple portrait after ring swap" decoding="async">
+                        <div class="img-overlay">
+                            <span class="overlay-icon">🔍 Tap to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="img-container" onclick="openLightbox(this)">
+                        <img data-src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&q=80&w=800" alt="Guests applauding couple" decoding="async">
+                        <div class="img-overlay">
+                            <span class="overlay-icon">🔍 Tap to Zoom</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-more-container">
+                <button class="view-more-btn" onclick="toggleViewMore('more-ring', this)">View More Photos</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+        <button class="close-btn" onclick="closeLightbox()" title="Close (Esc)">&times;</button>
+        <div class="lightbox-content">
+            <img src="" alt="Enlarged view" id="lightboxImg" class="lightbox-img" onclick="toggleZoom()">
+        </div>
+        <div class="lightbox-controls">
+            <button class="lightbox-btn" onclick="toggleZoom()" id="zoomBtn">🔎 Toggle Zoom</button>
+            <button class="lightbox-btn" onclick="closeLightbox()">↩ Back to Gallery</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Created with love for <strong>Abhi & Mou</strong>'s Special Journey ❤️</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. Dark & Light Theme Switcher ---
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const body = document.body;
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            body.setAttribute('data-theme', newTheme);
+            themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
+            themeText.textContent = newTheme === 'light' ? 'Dark Theme' : 'Light Theme';
+        });
+
+        // --- 2. Lightbox Zoom & Navigation ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        let isZoomed = false;
+
+        function openLightbox(container) {
+            const imgEl = container.querySelector('img');
+            // Resolve src if image hasn't been loaded via data-src yet
+            const imgSrc = imgEl.src || imgEl.getAttribute('data-src');
+            const imgAlt = imgEl.alt;
+            
+            lightboxImg.src = imgSrc;
+            lightboxImg.alt = imgAlt;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Lock background scrolling
+            resetZoom();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = ''; // Restore background scrolling
+            resetZoom();
+        }
+
+        function closeLightboxOnBg(event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        }
+
+        function toggleZoom() {
+            isZoomed = !isZoomed;
+            if (isZoomed) {
+                lightboxImg.classList.add('zoomed');
+            } else {
+                lightboxImg.classList.remove('zoomed');
+            }
+        }
+
+        function resetZoom() {
+            isZoomed = false;
+            lightboxImg.classList.remove('zoomed');
+        }
+
+        // Close on Escape Key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+
+        // --- 3. Optimized Dynamic Load View More ---
+        function toggleViewMore(containerId, buttonEl) {
+            const extraContainer = document.getElementById(containerId);
+            const isExpanded = extraContainer.classList.contains('expanded');
+
+            if (isExpanded) {
+                extraContainer.classList.remove('expanded');
+                buttonEl.textContent = 'View More Photos';
+            } else {
+                // Dynamically swap data-src to src only when expanding section
+                const hiddenImages = extraContainer.querySelectorAll('img[data-src]');
+                hiddenImages.forEach(img => {
+                    img.src = img.getAttribute('data-src');
+                    img.removeAttribute('data-src');
+                });
+
+                extraContainer.classList.add('expanded');
+                buttonEl.textContent = 'View Less ⬆';
+            }
+        }
+    </script>
+</body>
+</html>
