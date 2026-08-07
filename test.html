@@ -93,7 +93,13 @@
             letter-spacing: 1px;
         }
 
-        .theme-toggle {
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle, .music-toggle {
             background: var(--card-bg);
             border: 1px solid var(--accent-gold);
             color: var(--text-primary);
@@ -108,7 +114,7 @@
             box-shadow: var(--shadow);
         }
 
-        .theme-toggle:hover {
+        .theme-toggle:hover, .music-toggle:hover {
             transform: translateY(-2px);
         }
 
@@ -417,13 +423,24 @@
 </head>
 <body data-theme="light">
 
+    <!-- Background Audio Element -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="./music/bg music.mp4" type="audio/mpeg">
+        
+    </audio>
+
     <!-- Navigation Header -->
     <nav class="navbar">
         <div class="nav-logo">A & M</div>
-        <button class="theme-toggle" id="themeToggleBtn">
-            <span id="themeIcon">🌙</span>
-            <span id="themeText">Dark Theme</span>
-        </button>
+        <div class="nav-controls">
+            <button class="music-toggle" id="musicToggleBtn" onclick="toggleMusic(event)">
+                🎵 Pause Music
+            </button>
+            <button class="theme-toggle" id="themeToggleBtn">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark Theme</span>
+            </button>
+        </div>
     </nav>
 
     <!-- Hero Header -->
@@ -528,45 +545,73 @@
                 <p class="section-desc">Exchanging rings as a token of love and commitment, surrounded by smiles, music, and celebration.</p>
             </div>
             <div class="image-grid">
+                <!-- Initial 3 visible photos load immediately -->
                 <div class="img-container" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=800" alt="Exchange of rings" loading="lazy" decoding="async">
+                    <img src="images/ring/ring_1.webp" alt="Ring Ceremony moment 1" loading="eager" decoding="async">
                     <div class="img-overlay">
                         <span class="overlay-icon">🔍 Tap to Zoom</span>
                     </div>
                 </div>
                 <div class="img-container" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80&w=800" alt="Celebration decor and rings detail" loading="lazy" decoding="async">
+                    <img src="images/ring/ring_2.webp" alt="Ring Ceremony moment 2" loading="eager" decoding="async">
                     <div class="img-overlay">
                         <span class="overlay-icon">🔍 Tap to Zoom</span>
                     </div>
                 </div>
                 <div class="img-container" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=800" alt="Joyful moments together" loading="lazy" decoding="async">
+                    <img src="images/ring/ring_3.webp" alt="Ring Ceremony moment 3" loading="eager" decoding="async">
                     <div class="img-overlay">
                         <span class="overlay-icon">🔍 Tap to Zoom</span>
                     </div>
                 </div>
 
-                <!-- Hidden Photos for View More -->
+                <!-- Hidden photos (ring_4 to ring_48) load on demand -->
                 <div class="more-photos" id="more-ring">
-                    <div class="img-container" onclick="openLightbox(this)">
-                        <img data-src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" alt="Stage lights and celebration" decoding="async">
-                        <div class="img-overlay">
-                            <span class="overlay-icon">🔍 Tap to Zoom</span>
-                        </div>
-                    </div>
-                    <div class="img-container" onclick="openLightbox(this)">
-                        <img data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&q=80&w=800" alt="Couple portrait after ring swap" decoding="async">
-                        <div class="img-overlay">
-                            <span class="overlay-icon">🔍 Tap to Zoom</span>
-                        </div>
-                    </div>
-                    <div class="img-container" onclick="openLightbox(this)">
-                        <img data-src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&q=80&w=800" alt="Guests applauding couple" decoding="async">
-                        <div class="img-overlay">
-                            <span class="overlay-icon">🔍 Tap to Zoom</span>
-                        </div>
-                    </div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_4.webp" alt="Ring Ceremony moment 4" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_5.webp" alt="Ring Ceremony moment 5" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_6.webp" alt="Ring Ceremony moment 6" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_7.webp" alt="Ring Ceremony moment 7" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_8.webp" alt="Ring Ceremony moment 8" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_9.webp" alt="Ring Ceremony moment 9" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_10.webp" alt="Ring Ceremony moment 10" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_11.webp" alt="Ring Ceremony moment 11" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_12.webp" alt="Ring Ceremony moment 12" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_13.webp" alt="Ring Ceremony moment 13" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_14.webp" alt="Ring Ceremony moment 14" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_15.webp" alt="Ring Ceremony moment 15" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_16.webp" alt="Ring Ceremony moment 16" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_17.webp" alt="Ring Ceremony moment 17" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_18.webp" alt="Ring Ceremony moment 18" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_19.webp" alt="Ring Ceremony moment 19" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_20.webp" alt="Ring Ceremony moment 20" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_21.webp" alt="Ring Ceremony moment 21" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_22.webp" alt="Ring Ceremony moment 22" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_23.webp" alt="Ring Ceremony moment 23" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_24.webp" alt="Ring Ceremony moment 24" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_25.webp" alt="Ring Ceremony moment 25" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_26.webp" alt="Ring Ceremony moment 26" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_27.webp" alt="Ring Ceremony moment 27" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_28.webp" alt="Ring Ceremony moment 28" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_29.webp" alt="Ring Ceremony moment 29" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_30.webp" alt="Ring Ceremony moment 30" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_31.webp" alt="Ring Ceremony moment 31" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_32.webp" alt="Ring Ceremony moment 32" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_33.webp" alt="Ring Ceremony moment 33" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_34.webp" alt="Ring Ceremony moment 34" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_35.webp" alt="Ring Ceremony moment 35" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_36.webp" alt="Ring Ceremony moment 36" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_37.webp" alt="Ring Ceremony moment 37" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_38.webp" alt="Ring Ceremony moment 38" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_39.webp" alt="Ring Ceremony moment 39" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_40.webp" alt="Ring Ceremony moment 40" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_41.webp" alt="Ring Ceremony moment 41" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_42.webp" alt="Ring Ceremony moment 42" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_43.webp" alt="Ring Ceremony moment 43" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_44.webp" alt="Ring Ceremony moment 44" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_45.webp" alt="Ring Ceremony moment 45" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_46.webp" alt="Ring Ceremony moment 46" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_47.webp" alt="Ring Ceremony moment 47" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
+                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_48.webp" alt="Ring Ceremony moment 48" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
                 </div>
             </div>
 
@@ -680,6 +725,34 @@
 
                 extraContainer.classList.add('expanded');
                 buttonEl.textContent = 'View Less ⬆';
+            }
+        }
+
+        // --- 4. Background Music Controller ---
+        const bgMusic = document.getElementById('bgMusic');
+
+        function playAudio() {
+            bgMusic.play().then(() => {
+                document.removeEventListener('click', playAudio);
+                document.removeEventListener('touchstart', playAudio);
+            }).catch(() => {
+                // Autoplay blocked by browser policy; user interaction will trigger playback
+            });
+        }
+
+        window.addEventListener('load', playAudio);
+        document.addEventListener('click', playAudio);
+        document.addEventListener('touchstart', playAudio);
+
+        function toggleMusic(event) {
+            event.stopPropagation();
+            const btn = document.getElementById('musicToggleBtn');
+            if (bgMusic.paused) {
+                bgMusic.play();
+                btn.textContent = '🎵 Pause Music';
+            } else {
+                bgMusic.pause();
+                btn.textContent = '🔇 Play Music';
             }
         }
     </script>
