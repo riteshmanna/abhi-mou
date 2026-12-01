@@ -1,760 +1,1829 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhi & Mou | Wedding Celebrations</title>
-    <!-- Google Fonts for Bengali Elegance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <style>
-        /* =========================================================
-           CSS VARIABLES & THEMES
-        ========================================================= */
-        :root {
-            /* Light Theme Palette (Warm Crimson & Antique Gold) */
-            --bg-primary: #fdfbf7;
-            --bg-secondary: #f4ece1;
-            --card-bg: rgba(255, 255, 255, 0.92);
-            --text-primary: #2d1a1e;
-            --text-muted: #6b5559;
-            --accent-gold: #c69214;
-            --accent-crimson: #800020;
-            --border-color: #e5d5c0;
-            --shadow: 0 10px 30px rgba(128, 0, 32, 0.08);
-            --overlay-bg: rgba(20, 10, 12, 0.92);
-            --bg-overlay: rgba(253, 251, 247, 0.4);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভ বিবাহ | Abhinandan &amp; Mouparna — 11th February, 2027</title>
 
-        [data-theme="dark"] {
-            /* Dark Theme Palette (Deep Velvet Maroon & Glowing Gold) */
-            --bg-primary: #12090b;
-            --bg-secondary: #1c0f13;
-            --card-bg: rgba(38, 22, 26, 0.92);
-            --text-primary: #f8edeb;
-            --text-muted: #d1b4b9;
-            --accent-gold: #e5b23e;
-            --accent-crimson: #d93856;
-            --border-color: #3d242a;
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            --overlay-bg: rgba(0, 0, 0, 0.5);
-            --bg-overlay: rgba(18, 9, 11, 0.88);
-        }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        /* =========================================================
-           BASE STYLES
-        ========================================================= */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-        }
+  <!-- Google Fonts: Expressive Bengali Calligraphy & Refined Serif/Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Galada&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-primary);
-            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('./images/BG/bg.webp');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-repeat: no-repeat;
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Header Navigation & Theme Toggle */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.2rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(253, 251, 247, 0.85);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        [data-theme="dark"] .navbar {
-            background: rgba(18, 9, 11, 0.85);
-        }
-
-        .nav-logo {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--accent-crimson);
-            letter-spacing: 1px;
-        }
-
-        .nav-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .theme-toggle, .music-toggle {
-            background: var(--card-bg);
-            border: 1px solid var(--accent-gold);
-            color: var(--text-primary);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            box-shadow: var(--shadow);
-        }
-
-        .theme-toggle:hover, .music-toggle:hover {
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 8rem 1.5rem 4rem;
-            text-align: center;
-            position: relative;
-            background: radial-gradient(circle at center, rgba(244, 236, 225, 0.6) 0%, transparent 70%);
-        }
-
-        [data-theme="dark"] .hero {
-            background: radial-gradient(circle at center, rgba(28, 15, 19, 0.6) 0%, transparent 70%);
-        }
-
-        .couple-names {
-            font-family: 'Great Vibes', cursive;
-            font-size: clamp(3.5rem, 8vw, 6.5rem);
-            color: var(--accent-crimson);
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .sub-heading {
-            font-family: 'Cinzel Decorative', serif;
-            letter-spacing: 3px;
-            color: var(--accent-gold);
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-        }
-
-        .motif-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin: 1.5rem 0;
-            color: var(--accent-gold);
-        }
-
-        .motif-divider::before, .motif-divider::after {
-            content: "";
-            height: 1px;
-            width: 80px;
-            background: var(--accent-gold);
-            opacity: 0.5;
-        }
-
-        /* Section Wrappers */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-
-        .section-title {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            color: var(--accent-crimson);
-            margin-bottom: 0.5rem;
-        }
-
-        .section-desc {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-            font-size: 0.95rem;
-        }
-
-        /* Grid Layout & Equal Aspect Ratio Images */
-        .ritual-card {
-            background-color: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            padding: 2rem;
-            margin-bottom: 4rem;
-            box-shadow: var(--shadow);
-        }
-
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-            margin-top: 1.5rem;
-        }
-
-        .img-container {
-            position: relative;
-            width: 100%;
-            /* Fixed Aspect Ratio 4:3 for uniform gallery */
-            aspect-ratio: 4 / 3;
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-secondary); /* Placeholder state */
-        }
-
-        .img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease, opacity 0.3s ease;
-        }
-
-        .img-container:hover img {
-            transform: scale(1.06);
-        }
-
-        .img-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 60%);
-            opacity: 0;
-            display: flex;
-            align-items: flex-end;
-            padding: 1rem;
-            transition: opacity 0.3s ease;
-        }
-
-        .img-container:hover .img-overlay {
-            opacity: 1;
-        }
-
-        .overlay-icon {
-            color: #ffffff;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-        }
-
-        /* View More Extra Items & Animation */
-        .more-photos {
-            display: none;
-            grid-column: 1 / -1;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-        }
-
-        .more-photos.expanded {
-            display: grid;
-            animation: fadeIn 0.4s ease-in-out;
-        }
-
-        .view-more-container {
-            text-align: center;
-            margin-top: 2rem;
-        }
-
-        .view-more-btn {
-            background: transparent;
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-crimson);
-            padding: 0.7rem 1.8rem;
-            border-radius: 50px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow);
-        }
-
-        .view-more-btn:hover {
-            background: var(--accent-crimson);
-            color: #ffffff;
-            border-color: var(--accent-crimson);
-            transform: translateY(-2px);
-        }
-
-        [data-theme="dark"] .view-more-btn {
-            color: var(--accent-gold);
-        }
-
-        [data-theme="dark"] .view-more-btn:hover {
-            background: var(--accent-gold);
-            color: #12090b;
-        }
-
-        /* Lightbox Modal (Zoom & Close) */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: var(--overlay-bg);
-            z-index: 2000;
-            padding: 2rem 1rem;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(8px);
-        }
-
-        .lightbox.active {
-            display: flex;
-            animation: fadeIn 0.25s ease-out;
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 90vw;
-            max-height: 80vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .lightbox-img {
-            max-width: 100%;
-            max-height: 80vh;
-            object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
-            transition: transform 0.3s ease;
-        }
-
-        .lightbox-img.zoomed {
-            transform: scale(1.5);
-            cursor: zoom-out;
-        }
-
-        .lightbox-controls {
-            margin-top: 1.5rem;
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .lightbox-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            padding: 0.6rem 1.2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            backdrop-filter: blur(4px);
-        }
-
-        .lightbox-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 2.5rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 3rem 1rem;
-            border-top: 1px solid var(--border-color);
-            background: rgba(244, 236, 225, 0.85);
-            backdrop-filter: blur(8px);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        [data-theme="dark"] footer {
-            background: rgba(28, 15, 19, 0.85);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Responsive Tweaks */
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 1rem;
+  <!-- Tailwind Configuration for Custom Colors & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sindoor: {
+              DEFAULT: '#9E1414',
+              deep: '#6E0A0A',
+              bright: '#C41E1E',
+              light: '#FDF2F2'
+            },
+            ivory: {
+              DEFAULT: '#FDF8F2',
+              warm: '#F7EFE2',
+              card: '#FFFDF9'
+            },
+            turmeric: {
+              DEFAULT: '#D4AF37',
+              marigold: '#E69D00',
+              soft: '#F4E4B8',
+              deep: '#9A7818'
+            },
+            paan: {
+              DEFAULT: '#2D5A27',
+              light: '#EDF4EC'
             }
-            .ritual-card {
-                padding: 1.25rem;
-            }
-            .image-grid {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 0.8rem;
-            }
-            .more-photos {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 0.8rem;
-            }
+          },
+          fontFamily: {
+            playfair: ['"Playfair Display"', 'serif'],
+            cormorant: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            bengali: ['"Noto Serif Bengali"', 'serif'],
+            galada: ['"Galada"', 'cursive']
+          },
+          boxShadow: {
+            'royal': '0 20px 50px -12px rgba(110, 10, 10, 0.14)',
+            'gold': '0 10px 30px -5px rgba(212, 175, 55, 0.25)',
+          }
         }
-    </style>
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Bengali Cultural Aesthetics & Animations */
+    body {
+      background-color: #FDF8F2;
+      color: #2B1810;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Alpona background texture */
+    .bg-alpona-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(158, 20, 20, 0.06) 1px, #FDF8F2 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Traditional Laal Paar (Red & Gold Saree Border) */
+    .laal-paar-border {
+      height: 14px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #9E1414 0px,
+          #9E1414 16px,
+          #D4AF37 16px,
+          #D4AF37 20px,
+          #FFFDF9 20px,
+          #FFFDF9 24px,
+          #D4AF37 24px,
+          #D4AF37 28px
+        );
+      border-top: 2px solid #D4AF37;
+      border-bottom: 2px solid #6E0A0A;
+    }
+
+    /* Slow Mandala Rotation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 60s linear infinite;
+    }
+
+    /* Gentle Floating Animation */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF8F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C49A3B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E1414;
+    }
+
+    /* Ornamental Frame Corner */
+    .ornate-card {
+      position: relative;
+      background: #FFFDF9;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .ornate-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(158, 20, 20, 0.25);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Animated Soundwave Visualizer Bars for Wedding Music Player */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 1.1s ease-in-out infinite;
+    }
+    .eq-bar.paused {
+      animation-play-state: paused;
+      transform: scaleY(0.3);
+    }
+  </style>
 </head>
-<body data-theme="light">
+<body class="font-sans antialiased bg-alpona-pattern selection:bg-sindoor selection:text-ivory">
 
-    <!-- Background Audio Element -->
-    <audio id="bgMusic" loop preload="auto">
-        <source src="./music/bg music.mp4" type="audio/mpeg">
-        
-    </audio>
+  <!-- Ambient Floating Marigold Petals Canvas (Lightweight & Pointer-Events None) -->
+  <canvas id="marigold-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
 
-    <!-- Navigation Header -->
-    <nav class="navbar">
-        <div class="nav-logo">A & M</div>
-        <div class="nav-controls">
-            <button class="music-toggle" id="musicToggleBtn" onclick="toggleMusic(event)">
-                🎵 Pause Music
-            </button>
-            <button class="theme-toggle" id="themeToggleBtn">
-                <span id="themeIcon">🌙</span>
-                <span id="themeText">Dark Theme</span>
-            </button>
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-notification" role="status" aria-live="polite"
+       class="fixed top-20 right-4 sm:right-6 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+    <div class="bg-sindoor-deep text-ivory border border-turmeric px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <span class="text-turmeric text-xl">✦</span>
+      <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Optional Custom MP3 Audio Element (Controlled via SANAI_AUDIO_URL in JS below) -->
+  <audio id="custom-sanai-audio" loop preload="auto"></audio>
+
+  <!-- Floating Bengali Wedding Music Controller Pill (Bottom-Right) -->
+  <div id="music-player-pill"
+       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-sindoor-deep/95 backdrop-blur-md text-ivory border-2 border-turmeric rounded-full px-3.5 py-2 shadow-2xl flex items-center gap-3 transition-all hover:border-turmeric-marigold">
+    <!-- =================================================================== -->
+    <!-- CHANGE YOUR BACKGROUND MUSIC FILE HERE (e.g. src="sanai.mp3")       -->
+    <!-- =================================================================== -->
+    <audio id="bg-sanai-audio" src="sanai.mp3" loop preload="auto"></audio>
+
+    <!-- Play / Pause Button -->
+    <button id="music-toggle-btn" type="button" aria-label="Play or Pause Bengali Wedding Melody"
+            class="w-10 h-10 rounded-full bg-sindoor hover:bg-sindoor-bright border border-turmeric flex items-center justify-center text-turmeric shadow-md transition-transform active:scale-90 shrink-0">
+      <!-- Play Icon -->
+      <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <!-- Pause Icon -->
+      <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+
+    <!-- Track Title & Equalizer Bars -->
+    <div class="pr-1">
+      <div class="flex items-center gap-1.5">
+        <span class="font-bengali text-xs sm:text-sm text-turmeric font-semibold leading-none">
+          সানাই ও মঙ্গল ধ্বনি
+        </span>
+        <div class="flex items-end gap-[2px] h-3 ml-1" aria-hidden="true">
+          <span class="eq-bar paused w-[2.5px] h-full bg-turmeric rounded-full" style="animation-delay: 0s;"></span>
+          <span class="eq-bar paused w-[2.5px] h-full bg-turmeric-marigold rounded-full" style="animation-delay: 0.25s;"></span>
+          <span class="eq-bar paused w-[2.5px] h-full bg-turmeric rounded-full" style="animation-delay: 0.5s;"></span>
+          <span class="eq-bar paused w-[2.5px] h-full bg-turmeric-marigold rounded-full" style="animation-delay: 0.15s;"></span>
         </div>
+      </div>
+      <div class="flex items-center gap-2 mt-1">
+        <span id="music-status-text" class="text-[10px] uppercase tracking-wider text-ivory/80">
+          Tap to Play Melody
+        </span>
+        <input id="music-volume" type="range" min="0" max="100" value="65" aria-label="Music Volume"
+               class="hidden sm:block w-14 h-1 bg-ivory/25 rounded-lg appearance-none cursor-pointer accent-turmeric" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Traditional Laal Paar Saree Border -->
+  <div class="laal-paar-border"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-turmeric/30 shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Monogram Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-sindoor text-ivory flex items-center justify-center border border-turmeric shadow-sm group-hover:scale-105 transition-transform">
+          <span class="font-playfair font-bold text-sm tracking-tighter">A<span class="text-turmeric mx-0.5">♥</span>M</span>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-galada text-sindoor text-lg leading-none">শুভ বিবাহ</span>
+          <span class="block text-[11px] uppercase tracking-widest text-stone-600 font-medium">11 • 02 • 2027</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+        <a href="#invitation" class="hover:text-sindoor transition-colors py-1">Invitation</a>
+        <a href="#couple" class="hover:text-sindoor transition-colors py-1">The Couple</a>
+        <a href="#ceremonies" class="hover:text-sindoor transition-colors py-1">অনুষ্ঠান সূচী (Events)</a>
+        <a href="#venue" class="hover:text-sindoor transition-colors py-1">Venue</a>
+        <a href="#blessings" class="hover:text-sindoor transition-colors py-1">Blessings &amp; RSVP</a>
+      </div>
+
+      <!-- Mobile & Desktop Quick Action -->
+      <div class="flex items-center gap-2">
+        <a href="#blessings"
+           class="bg-sindoor hover:bg-sindoor-deep text-ivory text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-turmeric/60 shadow-sm transition-all active:scale-95">
+          Send Blessings
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                class="md:hidden p-2 rounded-xl text-sindoor hover:bg-sindoor-light transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </nav>
 
-    <!-- Hero Header -->
-    <header class="hero">
-        <h1 class="couple-names">Abhi & Mou</h1>
-        <p class="sub-heading">We Are Getting Married</p>
-        <div class="motif-divider">
-            <span>❖</span>
-            <span>❀</span>
-            <span>❖</span>
-        </div>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">Capturing the blissful moments of our traditional Bengali rituals</p>
-    </header>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory-card border-b border-turmeric/30 px-6 py-4 space-y-3 text-sm font-medium text-stone-800">
+      <a href="#invitation" class="block py-1.5 hover:text-sindoor">Sacred Invitation</a>
+      <a href="#couple" class="block py-1.5 hover:text-sindoor">Abhinandan &amp; Mouparna</a>
+      <a href="#ceremonies" class="block py-1.5 hover:text-sindoor">অনুষ্ঠান সূচী (Ceremonies)</a>
+      <a href="#venue" class="block py-1.5 hover:text-sindoor">Venue (Celebration Corner, Palbari)</a>
+      <a href="#blessings" class="block py-1.5 text-sindoor font-semibold">Blessings &amp; RSVP</a>
+    </div>
+  </header>
 
-    <!-- Main Content Container -->
-    <main class="container">
-
-        <!-- Field 1: Ashirbad & Paka Kotha -->
-        <section class="ritual-card">
-            <div class="section-header">
-                <h2 class="section-title">Ashirbad & Paka Kotha</h2>
-                <p class="section-desc">The formal announcement and blessing ceremony where elders shower love, gold, and rice-durba grass for a prosperous future.</p>
-            </div>
-            <div class="image-grid">
-                <!-- Initial 3 visible photos load immediately -->
-                <div class="img-container" onclick="openLightbox(this)">
-                    <img src="images/ashirbad/ashirbad%20(1).webp" alt="Ashirbad moment 1" loading="eager" decoding="async">
-                    <div class="img-overlay">
-                        <span class="overlay-icon">🔍 Tap to Zoom</span>
-                    </div>
-                </div>
-                <div class="img-container" onclick="openLightbox(this)">
-                    <img src="images/ashirbad/ashirbad%20(2).webp" alt="Ashirbad moment 2" loading="eager" decoding="async">
-                    <div class="img-overlay">
-                        <span class="overlay-icon">🔍 Tap to Zoom</span>
-                    </div>
-                </div>
-                <div class="img-container" onclick="openLightbox(this)">
-                    <img src="images/ashirbad/ashirbad%20(3).webp" alt="Ashirbad moment 3" loading="eager" decoding="async">
-                    <div class="img-overlay">
-                        <span class="overlay-icon">🔍 Tap to Zoom</span>
-                    </div>
-                </div>
-
-                <!-- Hidden photos use data-src to prevent downloading until expanded -->
-                <div class="more-photos" id="more-ashirbad">
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(4).webp" alt="Ashirbad moment 4" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(5).webp" alt="Ashirbad moment 5" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(6).webp" alt="Ashirbad moment 6" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(7).webp" alt="Ashirbad moment 7" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(8).webp" alt="Ashirbad moment 8" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(9).webp" alt="Ashirbad moment 9" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(10).webp" alt="Ashirbad moment 10" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(11).webp" alt="Ashirbad moment 11" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(12).webp" alt="Ashirbad moment 12" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(13).webp" alt="Ashirbad moment 13" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(14).webp" alt="Ashirbad moment 14" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(15).webp" alt="Ashirbad moment 15" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(16).webp" alt="Ashirbad moment 16" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(17).webp" alt="Ashirbad moment 17" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(18).webp" alt="Ashirbad moment 18" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(19).webp" alt="Ashirbad moment 19" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(20).webp" alt="Ashirbad moment 20" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(21).webp" alt="Ashirbad moment 21" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(22).webp" alt="Ashirbad moment 22" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(23).webp" alt="Ashirbad moment 23" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(24).webp" alt="Ashirbad moment 24" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(25).webp" alt="Ashirbad moment 25" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(26).webp" alt="Ashirbad moment 26" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(27).webp" alt="Ashirbad moment 27" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(28).webp" alt="Ashirbad moment 28" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(29).webp" alt="Ashirbad moment 29" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(30).webp" alt="Ashirbad moment 30" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(31).webp" alt="Ashirbad moment 31" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(32).webp" alt="Ashirbad moment 32" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(33).webp" alt="Ashirbad moment 33" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(34).webp" alt="Ashirbad moment 34" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(35).webp" alt="Ashirbad moment 35" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(36).webp" alt="Ashirbad moment 36" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(37).webp" alt="Ashirbad moment 37" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(38).webp" alt="Ashirbad moment 38" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(39).webp" alt="Ashirbad moment 39" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(40).webp" alt="Ashirbad moment 40" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(41).webp" alt="Ashirbad moment 41" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(42).webp" alt="Ashirbad moment 42" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(43).webp" alt="Ashirbad moment 43" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(44).webp" alt="Ashirbad moment 44" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(45).webp" alt="Ashirbad moment 45" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ashirbad/ashirbad%20(46).webp" alt="Ashirbad moment 46" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                </div>
-            </div>
-
-            <div class="view-more-container">
-                <button class="view-more-btn" onclick="toggleViewMore('more-ashirbad', this)">View More Photos</button>
-            </div>
-        </section>
-
-        <!-- Field 2: Ring Ceremony -->
-        <section class="ritual-card">
-            <div class="section-header">
-                <h2 class="section-title">Ring Ceremony</h2>
-                <p class="section-desc">Exchanging rings as a token of love and commitment, surrounded by smiles, music, and celebration.</p>
-            </div>
-            <div class="image-grid">
-                <!-- Initial 3 visible photos load immediately -->
-                <div class="img-container" onclick="openLightbox(this)">
-                    <img src="images/ring/ring_1.webp" alt="Ring Ceremony moment 1" loading="eager" decoding="async">
-                    <div class="img-overlay">
-                        <span class="overlay-icon">🔍 Tap to Zoom</span>
-                    </div>
-                </div>
-                <div class="img-container" onclick="openLightbox(this)">
-                    <img src="images/ring/ring_2.webp" alt="Ring Ceremony moment 2" loading="eager" decoding="async">
-                    <div class="img-overlay">
-                        <span class="overlay-icon">🔍 Tap to Zoom</span>
-                    </div>
-                </div>
-                <div class="img-container" onclick="openLightbox(this)">
-                    <img src="images/ring/ring_3.webp" alt="Ring Ceremony moment 3" loading="eager" decoding="async">
-                    <div class="img-overlay">
-                        <span class="overlay-icon">🔍 Tap to Zoom</span>
-                    </div>
-                </div>
-
-                <!-- Hidden photos (ring_4 to ring_48) load on demand -->
-                <div class="more-photos" id="more-ring">
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_4.webp" alt="Ring Ceremony moment 4" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_5.webp" alt="Ring Ceremony moment 5" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_6.webp" alt="Ring Ceremony moment 6" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_7.webp" alt="Ring Ceremony moment 7" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_8.webp" alt="Ring Ceremony moment 8" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_9.webp" alt="Ring Ceremony moment 9" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_10.webp" alt="Ring Ceremony moment 10" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_11.webp" alt="Ring Ceremony moment 11" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_12.webp" alt="Ring Ceremony moment 12" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_13.webp" alt="Ring Ceremony moment 13" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_14.webp" alt="Ring Ceremony moment 14" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_15.webp" alt="Ring Ceremony moment 15" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_16.webp" alt="Ring Ceremony moment 16" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_17.webp" alt="Ring Ceremony moment 17" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_18.webp" alt="Ring Ceremony moment 18" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_19.webp" alt="Ring Ceremony moment 19" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_20.webp" alt="Ring Ceremony moment 20" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_21.webp" alt="Ring Ceremony moment 21" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_22.webp" alt="Ring Ceremony moment 22" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_23.webp" alt="Ring Ceremony moment 23" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_24.webp" alt="Ring Ceremony moment 24" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_25.webp" alt="Ring Ceremony moment 25" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_26.webp" alt="Ring Ceremony moment 26" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_27.webp" alt="Ring Ceremony moment 27" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_28.webp" alt="Ring Ceremony moment 28" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_29.webp" alt="Ring Ceremony moment 29" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_30.webp" alt="Ring Ceremony moment 30" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_31.webp" alt="Ring Ceremony moment 31" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_32.webp" alt="Ring Ceremony moment 32" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_33.webp" alt="Ring Ceremony moment 33" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_34.webp" alt="Ring Ceremony moment 34" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_35.webp" alt="Ring Ceremony moment 35" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_36.webp" alt="Ring Ceremony moment 36" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_37.webp" alt="Ring Ceremony moment 37" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_38.webp" alt="Ring Ceremony moment 38" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_39.webp" alt="Ring Ceremony moment 39" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_40.webp" alt="Ring Ceremony moment 40" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_41.webp" alt="Ring Ceremony moment 41" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_42.webp" alt="Ring Ceremony moment 42" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_43.webp" alt="Ring Ceremony moment 43" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_44.webp" alt="Ring Ceremony moment 44" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_45.webp" alt="Ring Ceremony moment 45" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_46.webp" alt="Ring Ceremony moment 46" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_47.webp" alt="Ring Ceremony moment 47" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                    <div class="img-container" onclick="openLightbox(this)"><img data-src="images/ring/ring_48.webp" alt="Ring Ceremony moment 48" decoding="async"><div class="img-overlay"><span class="overlay-icon">🔍 Tap to Zoom</span></div></div>
-                </div>
-            </div>
-
-            <div class="view-more-container">
-                <button class="view-more-btn" onclick="toggleViewMore('more-ring', this)">View More Photos</button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
-        <button class="close-btn" onclick="closeLightbox()" title="Close (Esc)">&times;</button>
-        <div class="lightbox-content">
-            <img src="" alt="Enlarged view" id="lightboxImg" class="lightbox-img" onclick="toggleZoom()">
-        </div>
-        <div class="lightbox-controls">
-            <button class="lightbox-btn" onclick="toggleZoom()" id="zoomBtn">🔎 Toggle Zoom</button>
-            <button class="lightbox-btn" onclick="closeLightbox()">↩ Back to Gallery</button>
-        </div>
+  <!-- ===================================================================== -->
+  <!-- 1. FESTIVE HERO SECTION                                               -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 px-4">
+    <!-- Giant Rotating Alpona Mandala Watermark Behind Hero -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07]">
+      <svg class="w-[620px] h-[620px] sm:w-[820px] sm:h-[820px] animate-spin-slow text-sindoor" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+        <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="3"/>
+        <circle cx="200" cy="200" r="130" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <circle cx="200" cy="200" r="95" stroke="currentColor" stroke-width="2"/>
+        <!-- 16 Lotus Petals -->
+        <g stroke="currentColor" stroke-width="2">
+          <path d="M200 10 C218 55, 218 85, 200 105 C182 85, 182 55, 200 10 Z"/>
+          <path d="M200 390 C218 345, 218 315, 200 295 C182 315, 182 345, 200 390 Z"/>
+          <path d="M10 200 C55 182, 85 182, 105 200 C85 218, 55 218, 10 200 Z"/>
+          <path d="M390 200 C345 182, 315 182, 295 200 C315 218, 345 218, 390 200 Z"/>
+          <path d="M65 65 C105 85, 125 105, 133 133 C105 125, 85 105, 65 65 Z"/>
+          <path d="M335 335 C295 315, 275 295, 267 267 C295 275, 315 295, 335 335 Z"/>
+          <path d="M335 65 C315 105, 295 125, 267 133 C275 105, 295 85, 335 65 Z"/>
+          <path d="M65 335 C85 295, 105 275, 133 267 C125 295, 105 315, 65 335 Z"/>
+        </g>
+        <!-- Inner Star -->
+        <polygon points="200,115 222,178 285,200 222,222 200,285 178,222 115,200 178,178" stroke="currentColor" stroke-width="2"/>
+      </svg>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>Created with love for <strong>Abhi & Mou</strong>'s Special Journey ❤️</p>
-    </footer>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <!-- Auspicious Sanskrit/Bengali Invocation -->
+      <div class="inline-flex flex-col items-center mb-5">
+        <span class="font-bengali text-sindoor font-semibold text-base sm:text-lg tracking-wide">
+          ॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥
+        </span>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="h-[1px] w-10 bg-turmeric"></span>
+          <span class="text-turmeric-deep text-xs uppercase tracking-[0.25em] font-semibold">Prajapataye Namah</span>
+          <span class="h-[1px] w-10 bg-turmeric"></span>
+        </div>
+      </div>
 
-    <!-- JavaScript Logic -->
-    <script>
-        // --- 1. Dark & Light Theme Switcher ---
-        const themeToggleBtn = document.getElementById('themeToggleBtn');
-        const themeIcon = document.getElementById('themeIcon');
-        const themeText = document.getElementById('themeText');
-        const body = document.body;
+      <!-- Custom Illustrated Bengali Wedding Crest: Topor, Mukut, Shankha, Paan Leaves & Swastika -->
+      <div class="my-4 flex justify-center animate-float">
+        <svg class="w-64 sm:w-80 h-auto drop-shadow-md" viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Traditional Bengali Topor, Mukut and Shankha Crest">
+          <!-- Decorative Gold Arch -->
+          <path d="M35 135 C35 55, 325 55, 325 135" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M52 135 C52 70, 308 70, 308 135" stroke="#9E1414" stroke-width="1"/>
 
-        themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            
-            body.setAttribute('data-theme', newTheme);
-            themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
-            themeText.textContent = newTheme === 'light' ? 'Dark Theme' : 'Light Theme';
+          <!-- Left Paan Leaf (Betel Leaf) -->
+          <g transform="translate(46, 82) rotate(-18)">
+            <path d="M22 0 C38 14, 42 36, 22 50 C2 36, 6 14, 22 0 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1.2"/>
+            <path d="M22 4 L22 48 M22 18 L12 12 M22 28 L32 21 M22 36 L13 30" stroke="#A3C99C" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <!-- Right Paan Leaf (Betel Leaf) -->
+          <g transform="translate(274, 72) rotate(18)">
+            <path d="M22 0 C38 14, 42 36, 22 50 C2 36, 6 14, 22 0 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1.2"/>
+            <path d="M22 4 L22 48 M22 18 L12 12 M22 28 L32 21 M22 36 L13 30" stroke="#A3C99C" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <!-- Groom's Traditional Bengali Topor (Conical Shola Crown) -->
+          <g transform="translate(105, 18)">
+            <!-- Topor Spire -->
+            <path d="M38 4 L34 26 L42 26 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.3"/>
+            <circle cx="38" cy="4" r="3" fill="#9E1414"/>
+            <!-- Main Conical Body -->
+            <path d="M34 26 L16 86 L60 86 L42 26 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+            <!-- Red & Gold Decorative Bands -->
+            <path d="M28 45 L48 45" stroke="#9E1414" stroke-width="2.5"/>
+            <path d="M23 63 L53 63" stroke="#D4AF37" stroke-width="2"/>
+            <path d="M19 78 L57 78" stroke="#9E1414" stroke-width="3"/>
+            <!-- Base Crown Scallops -->
+            <path d="M12 86 Q25 76 38 86 Q51 76 64 86 L64 95 L12 95 Z" fill="#FFFDF9" stroke="#9E1414" stroke-width="1.4"/>
+            <circle cx="25" cy="88" r="2" fill="#D4AF37"/>
+            <circle cx="38" cy="88" r="2.5" fill="#9E1414"/>
+            <circle cx="51" cy="88" r="2" fill="#D4AF37"/>
+            <!-- Kalka/Tassel Droplets -->
+            <line x1="14" y1="95" x2="14" y2="106" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="14" cy="108" r="2" fill="#9E1414"/>
+            <line x1="62" y1="95" x2="62" y2="106" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="62" cy="108" r="2" fill="#9E1414"/>
+          </g>
+
+          <!-- Center Sacred Lotus & Auspicious Swastika Emblem -->
+          <g transform="translate(180, 92)">
+            <circle cx="0" cy="0" r="21" fill="#9E1414" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="0" cy="0" r="16" fill="none" stroke="#FFFDF9" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <!-- Auspicious Hindu Swastika -->
+            <path d="M0 -9 V9 M-9 0 H9 M0 -9 H7 M7 0 V7 M0 9 H-7 M-7 0 V-7" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="-4" cy="-4" r="1.2" fill="#FFFDF9"/>
+            <circle cx="4" cy="-4" r="1.2" fill="#FFFDF9"/>
+            <circle cx="-4" cy="4" r="1.2" fill="#FFFDF9"/>
+            <circle cx="4" cy="4" r="1.2" fill="#FFFDF9"/>
+          </g>
+
+          <!-- Bride's Traditional Bengali Mukut (Ornate Tiara Crown) -->
+          <g transform="translate(182, 34)">
+            <!-- Central Peak -->
+            <path d="M36 8 C42 24, 52 38, 66 54 L6 54 C20 38, 30 24, 36 8 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+            <!-- Inner Crimson Filigree -->
+            <path d="M36 18 C40 30, 46 40, 54 50 L18 50 C26 40, 32 30, 36 18 Z" fill="#FDF2F2" stroke="#9E1414" stroke-width="1.2"/>
+            <!-- Floral Jewels -->
+            <circle cx="36" cy="8" r="3" fill="#9E1414"/>
+            <circle cx="36" cy="34" r="3.5" fill="#D4AF37"/>
+            <circle cx="24" cy="44" r="2" fill="#9E1414"/>
+            <circle cx="48" cy="44" r="2" fill="#9E1414"/>
+            <!-- Crown Band -->
+            <rect x="6" y="54" width="60" height="9" rx="3" fill="#9E1414" stroke="#D4AF37" stroke-width="1.2"/>
+            <!-- Hanging Pearls -->
+            <circle cx="14" cy="67" r="1.8" fill="#D4AF37"/>
+            <circle cx="25" cy="68" r="1.8" fill="#FFFDF9" stroke="#D4AF37" stroke-width="0.8"/>
+            <circle cx="36" cy="69" r="2" fill="#D4AF37"/>
+            <circle cx="47" cy="68" r="1.8" fill="#FFFDF9" stroke="#D4AF37" stroke-width="0.8"/>
+            <circle cx="58" cy="67" r="1.8" fill="#D4AF37"/>
+          </g>
+
+          <!-- Bottom Shankha (Sacred Conch Shell) -->
+          <g transform="translate(154, 122)">
+            <path d="M8 14 C14 4, 36 2, 46 12 C48 15, 44 21, 36 22 C24 24, 12 20, 8 14 Z" fill="#FFFDF9" stroke="#9E1414" stroke-width="1.4"/>
+            <path d="M18 7 C22 11, 22 17, 18 20 M27 6 C31 11, 31 17, 27 21 M36 8 C39 12, 39 16, 36 19" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bengali Calligraphy Header: শুভ বিবাহ -->
+      <h2 class="font-galada text-4xl sm:text-5xl md:text-6xl text-sindoor drop-shadow-sm mb-2">
+        শুভ বিবাহ
+      </h2>
+      <p class="font-cormorant italic text-lg sm:text-xl text-stone-700 mb-6">
+        Together with their beloved families, we joyfully invite you to the auspicious wedding of
+      </p>
+
+      <!-- Couple Grand Names (English Serif + Bengali Script) -->
+      <div class="my-6 px-2">
+        <h1 class="font-playfair font-bold text-4xl sm:text-6xl md:text-7xl text-sindoor-deep tracking-tight leading-tight">
+          Abhinandan
+          <span class="block sm:inline font-cormorant italic font-normal text-turmeric-deep text-3xl sm:text-5xl mx-2 my-1 sm:my-0">&amp;</span>
+          Mouparna
+        </h1>
+        <p class="font-bengali font-semibold text-2xl sm:text-3xl text-sindoor mt-3 tracking-wide">
+          অভিনন্দন ও মৌপর্ণা
+        </p>
+      </div>
+
+      <!-- Ornamental Alpona Divider -->
+      <div class="flex items-center justify-center gap-3 my-7">
+        <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-turmeric"></div>
+        <svg class="w-7 h-7 text-sindoor" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/>
+          <circle cx="16" cy="16" r="3" fill="#D4AF37"/>
+        </svg>
+        <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-turmeric"></div>
+      </div>
+
+      <!-- Date & Location Pill Badges -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-9">
+        <div class="inline-flex items-center gap-2.5 bg-ivory-card border border-turmeric/70 px-5 py-2.5 rounded-full shadow-sm">
+          <svg class="w-5 h-5 text-sindoor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="font-playfair font-semibold text-stone-900 text-sm sm:text-base">
+            Thursday, 11th February, 2027
+          </span>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 bg-ivory-card border border-turmeric/70 px-5 py-2.5 rounded-full shadow-sm">
+          <svg class="w-5 h-5 text-sindoor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="font-playfair font-semibold text-stone-900 text-sm sm:text-base">
+            Celebration Corner, Palbari, Midnapore
+          </span>
+        </div>
+      </div>
+
+      <!-- Hero CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="save-date-btn" type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sindoor hover:bg-sindoor-deep text-ivory font-medium px-7 py-3.5 rounded-full border-2 border-turmeric shadow-royal transition-all hover:-translate-y-0.5 active:scale-95">
+          <svg class="w-5 h-5 text-turmeric" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Save the Date (.ics)</span>
+        </button>
+
+        <a href="#blessings"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-ivory-card hover:bg-turmeric-soft/40 text-sindoor-deep font-semibold px-7 py-3.5 rounded-full border-2 border-sindoor/40 shadow-sm transition-all hover:-translate-y-0.5 active:scale-95">
+          <span>Send Blessings &amp; RSVP</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. LIVE COUNTDOWN TIMER                                               -->
+  <!-- ===================================================================== -->
+  <section class="py-10 px-4 reveal-section">
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-sindoor-deep via-sindoor to-sindoor-deep text-ivory rounded-3xl p-6 sm:p-10 border-2 border-turmeric shadow-royal relative overflow-hidden">
+      <!-- Subtle Corner Alpona Accents -->
+      <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full border border-turmeric/25 pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full border border-turmeric/25 pointer-events-none"></div>
+
+      <div class="text-center mb-6">
+        <p class="font-bengali text-turmeric text-base sm:text-lg">শুভ লগ্ন আগত প্রায়</p>
+        <h3 class="font-playfair text-2xl sm:text-3xl font-semibold tracking-wide mt-0.5">
+          Counting Down to the Sacred Union
+        </h3>
+      </div>
+
+      <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-days" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Days</span>
+        </div>
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-hours" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Hours</span>
+        </div>
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-minutes" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Minutes</span>
+        </div>
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-seconds" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Seconds</span>
+        </div>
+      </div>
+
+      <p id="countdown-status" class="text-center text-xs sm:text-sm text-turmeric-soft mt-5 font-cormorant italic text-base">
+        11th February, 2027 • 7:00 PM IST • Celebration Corner, Palbari, Midnapore
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SACRED INVITATION & COUPLE PROFILES                                -->
+  <!-- ===================================================================== -->
+  <section id="invitation" class="py-14 sm:py-20 px-4 reveal-section">
+    <div class="max-w-4xl mx-auto">
+      <div class="ornate-card rounded-3xl p-7 sm:p-12 shadow-royal text-center">
+        <!-- Top Bengali Blessing -->
+        <p class="font-bengali text-sindoor font-semibold text-lg sm:text-xl mb-2">
+          ॥ শুভ পরিণয় আমন্ত্রণ ॥
+        </p>
+        <h2 class="font-playfair font-bold text-3xl sm:text-4xl text-sindoor-deep mb-6">
+          A Sacred Bond of Two Souls
+        </h2>
+
+        <!-- =============================================================== -->
+        <!-- COUPLE PHOTO FRAME (Replace src="couple.jpg" with your photo)   -->
+        <!-- =============================================================== -->
+        <div class="my-6 max-w-md mx-auto">
+          <div class="relative p-2 rounded-3xl bg-gradient-to-br from-turmeric via-ivory-card to-sindoor/40 shadow-gold border border-turmeric">
+            <img id="couple-photo"
+                 src="images/ring/ring_3.webp"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x540/FDF2F2/9E1414?text=Abhinandan+%26+Mouparna';"
+                 alt="Abhinandan and Mouparna"
+                 class="w-full h-64 sm:h-72 object-cover rounded-2xl border border-turmeric/60" />
+            <div class="mt-2.5 pb-1">
+              <span class="font-galada text-sindoor text-xl">অভিনন্দন ও মৌপর্ণা</span>
+              <span class="block text-[11px] uppercase tracking-[0.2em] text-stone-600 font-medium">Forever Begins • 11.02.2027</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poetic Bengali Verse -->
+        <blockquote class="font-bengali text-stone-800 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto bg-ivory-warm/80 border-y border-turmeric/40 py-5 px-4 rounded-2xl mb-6">
+          “যদিদং হৃদয়ং তব, তদিদং হৃদয়ং মম।”<br/>
+          <span class="text-sm sm:text-base text-stone-600 mt-2 block">
+            আগামী বৃহস্পতিবার, ১১ই ফেব্রুয়ারি ২০২৭ (২৮শে মাঘ, ১৪৩৩ বঙ্গাব্দ),<br class="hidden sm:inline"/>
+            অভিনন্দন ও মৌপর্ণার শুভ বিবাহের পুণ্য লগ্নে আপনাদের সপরিবার উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।
+          </span>
+        </blockquote>
+
+        <!-- English Invitation Prose -->
+        <p class="font-cormorant text-xl sm:text-2xl text-stone-700 leading-relaxed max-w-2xl mx-auto">
+          With boundless joy and gratitude to the Almighty, we cordially request the pleasure of your gracious presence and heartfelt blessings as
+          <strong class="text-sindoor font-semibold">Abhinandan</strong> and <strong class="text-sindoor font-semibold">Mouparna</strong>
+          embark on their sacred journey of lifelong love, companionship, and togetherness in the timeless traditions of Bengal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Couple Profile Cards -->
+  <section id="couple" class="pb-16 sm:pb-24 px-4 reveal-section">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-bengali text-sindoor font-medium text-base">বর ও কনে</span>
+        <h2 class="font-playfair font-bold text-3xl sm:text-4xl text-sindoor-deep">The Groom &amp; The Bride</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <!-- Groom Card: Abhinandan -->
+        <div class="ornate-card rounded-3xl p-7 sm:p-9 shadow-gold flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+          <!-- ============================================================= -->
+          <!-- GROOM PHOTO (Replace src="groom.jpg" with Abhinandan's photo) -->
+          <!-- ============================================================= -->
+          <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-b from-turmeric to-sindoor mb-5 shadow-md relative">
+            <img src="images/ring/ring_16.webp"
+                 onerror="this.onerror=null;this.src='https://placehold.co/400x400/F7EFE2/9E1414?text=Abhinandan';"
+                 alt="Abhinandan"
+                 class="w-full h-full object-cover rounded-full border-2 border-ivory-card" />
+          </div>
+
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-paan bg-paan-light px-3.5 py-1 rounded-full mb-2">
+            শ্রীমান • The Groom
+          </span>
+          <h3 class="font-playfair font-bold text-3xl text-sindoor-deep">Abhinandan</h3>
+          <p class="font-bengali text-xl text-sindoor font-semibold mt-0.5 mb-4">অভিনন্দন</p>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            Warm-hearted, grounded in family values, and stepping into a cherished new chapter of life with joy, devotion, and a promise to cherish every moment together.
+          </p>
+        </div>
+
+        <!-- Bride Card: Mouparna -->
+        <div class="ornate-card rounded-3xl p-7 sm:p-9 shadow-gold flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+          <!-- ============================================================= -->
+          <!-- BRIDE PHOTO (Replace src="bride.jpg" with Mouparna's photo)   -->
+          <!-- ============================================================= -->
+          <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-b from-turmeric to-sindoor mb-5 shadow-md relative">
+            <img src="images/ring/ring_17.webp"
+                 onerror="this.onerror=null;this.src='https://placehold.co/400x400/FDF2F2/9E1414?text=Mouparna';"
+                 alt="Mouparna"
+                 class="w-full h-full object-cover rounded-full border-2 border-ivory-card" />
+          </div>
+
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sindoor bg-sindoor-light px-3.5 py-1 rounded-full mb-2">
+            শ্রীমতী • The Bride
+          </span>
+          <h3 class="font-playfair font-bold text-3xl text-sindoor-deep">Mouparna</h3>
+          <p class="font-bengali text-xl text-sindoor font-semibold mt-0.5 mb-4">মৌপর্ণা</p>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            Graceful, radiant, and full of warmth—embracing the timeless beauty of Bengali traditions as she begins this beautiful lifelong journey hand-in-hand with Abhinandan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. WEDDING CEREMONIES SCHEDULE (অনুষ্ঠান সূচী)                        -->
+  <!-- ===================================================================== -->
+  <section id="ceremonies" class="py-16 sm:py-24 px-4 bg-ivory-warm/70 border-y border-turmeric/30 reveal-section">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="font-bengali text-sindoor font-semibold text-lg block">অনুষ্ঠান সূচী</span>
+        <h2 class="font-playfair font-bold text-3xl sm:text-5xl text-sindoor-deep mt-1">
+          Wedding Ceremonies
+        </h2>
+        <p class="font-cormorant italic text-xl text-stone-700 mt-2">
+          Thursday, 11th February, 2027 • Celebration Corner, Palbari, Midnapore
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Event 1: Gaye Holud -->
+        <div class="ornate-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-gold transition-all">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block bg-turmeric-soft text-turmeric-deep text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                Morning • 9:30 AM
+              </span>
+              <h3 class="font-playfair font-bold text-2xl text-sindoor-deep">Gaye Holud</h3>
+              <p class="font-bengali text-sindoor font-semibold text-lg">গায়ে হলুদ ও শাঁখা-পলা</p>
+            </div>
+            <!-- Turmeric Bowl SVG Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-turmeric-soft/60 border border-turmeric flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 text-turmeric-deep" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C9.5 6 8 8.5 8 10.5C8 12.7 9.8 14.5 12 14.5C14.2 14.5 16 12.7 16 10.5C16 8.5 14.5 6 12 3ZM4 15C4 18.9 7.6 21 12 21C16.4 21 20 18.9 20 15H4Z"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            A sun-kissed morning filled with sacred turmeric paste blessings, Shankha-Pola rituals, traditional folk melodies, and joyful laughter surrounded by elders and loved ones.
+          </p>
+        </div>
+
+        <!-- Event 2: Bor Jatri & Boron -->
+        <div class="ornate-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-gold transition-all">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block bg-sindoor-light text-sindoor text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                Evening • 6:30 PM
+              </span>
+              <h3 class="font-playfair font-bold text-2xl text-sindoor-deep">Bor Jatri &amp; Boron</h3>
+              <p class="font-bengali text-sindoor font-semibold text-lg">বরযাত্রী আগমন ও বরণ</p>
+            </div>
+            <!-- Conch / Shankha SVG Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-sindoor-light border border-sindoor/30 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 text-sindoor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 15c3-6 11-8 16-3 1 1 0 5-4 6-5 1-10-1-12-3z"/>
+                <path d="M9 11c2 2 2 5 0 7M13 10c2 2 2 5 0 7"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            The festive arrival of Abhinandan’s procession welcomed at the threshold with auspicious <span class="font-bengali font-medium text-stone-800">উলুধ্বনি</span> (Uludhwani), resonant conch shells, and the ceremonial Boron platter.
+          </p>
+        </div>
+
+        <!-- Event 3: Shubho Bibaho -->
+        <div class="ornate-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-gold transition-all">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block bg-sindoor text-ivory text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                Night • 8:15 PM (শভ লগ্ন)
+              </span>
+              <h3 class="font-playfair font-bold text-2xl text-sindoor-deep">Shubho Bibaho</h3>
+              <p class="font-bengali text-sindoor font-semibold text-lg">শুভ দৃষ্টি, সাতপাক ও সিঁদুরদান</p>
+            </div>
+            <!-- Sacred Fire / Yajna SVG Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-sindoor-light border border-turmeric flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 text-sindoor" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C12 2 7 7.5 7 12.5C7 15.5 9.2 18 12 18C14.8 18 17 15.5 17 12.5C17 10.5 16 8.5 15 7.5C15 9.5 13.8 10.5 12.5 10.5C13.5 8 12 2 12 2ZM5 20H19V22H5V20Z"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            Under the floral mandap amidst Vedic chants—witness <span class="italic">Saat Paak</span>, <span class="italic">Subho Drishti</span> (the auspicious first glance), <span class="italic">Mala Bodol</span>, and the sacred <span class="italic">Sindoor Daan</span> uniting two hearts forever.
+          </p>
+        </div>
+
+        <!-- Event 4: Preeti Bhoj -->
+        <div class="ornate-card rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-gold transition-all">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block bg-paan-light text-paan text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                Night • 8:30 PM Onwards
+              </span>
+              <h3 class="font-playfair font-bold text-2xl text-sindoor-deep">Preeti Bhoj</h3>
+              <p class="font-bengali text-sindoor font-semibold text-lg">প্রীতিভোজ ও আপ্যায়ন</p>
+            </div>
+            <!-- Royal Feast / Lotus SVG Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-paan-light border border-paan/30 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 text-paan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 14h18M5 14a7 7 0 0114 0M12 5v2M4 18h16"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            An authentic royal Bengali wedding feast curated with heirloom delicacies, aromatic sweets, and warm hospitality to celebrate this joyous occasion with you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4.5 WEDDING VENUE (CELEBRATION CORNER, PALBARI, MIDNAPORE)            -->
+  <!-- ===================================================================== -->
+  <section id="venue" class="py-16 sm:py-24 px-4 reveal-section">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="font-bengali text-sindoor font-semibold text-lg block">বিবাহ বাসর ও স্থান</span>
+        <h2 class="font-playfair font-bold text-3xl sm:text-5xl text-sindoor-deep mt-1">
+          Wedding Venue
+        </h2>
+        <p class="font-cormorant italic text-xl text-stone-700 mt-2">
+          Join us at the heart of Midnapore to bless the newlyweds
+        </p>
+      </div>
+
+      <div class="ornate-card rounded-3xl p-6 sm:p-10 shadow-royal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Venue Details -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sindoor bg-sindoor-light px-3.5 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-sindoor animate-ping"></span>
+              <span>Paschim Medinipur, West Bengal</span>
+            </div>
+
+            <div>
+              <h3 class="font-playfair font-bold text-3xl sm:text-4xl text-sindoor-deep">
+                Celebration Corner
+              </h3>
+              <p class="font-playfair font-semibold text-xl text-sindoor mt-0.5">
+                Palbari, Midnapore
+              </p>
+              <p class="font-bengali text-lg text-sindoor/90 font-medium mt-1">
+                সেলিব্রেশন কর্নার, পালবাড়ি, মেদিনীপুর — ৭২১১০১
+              </p>
+            </div>
+
+            <div class="space-y-3 text-sm sm:text-base text-stone-700 border-t border-turmeric/40 pt-4">
+              <p class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-sindoor shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>
+                  <strong class="text-stone-900">Address:</strong><br/>
+                  Celebration Corner, Palbari, C82H+M49, Midnapore, West Bengal 721101
+                </span>
+              </p>
+
+              <p class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-sindoor shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>
+                  <strong class="text-stone-900">Travel &amp; Landmarks:</strong><br/>
+                  Located right at Palbari Crossing, Midnapore — easily reachable from Midnapore Railway Station (~2.5 km) and Midnapore Central Bus Stand.
+                </span>
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="https://www.google.com/maps?sca_esv=00b9f0395332d29b&mstk=AUtExfAb9kNNGfNA7MPhOuk4NvZQWAwyMn9H9wCDYceL_zR3qSV6mN7MUFa1ZgXCACTbrZqTHCzCZ0MvaQhHR7CbE6_Shl77UDM5mx1rHUw4S5FLIEqbmcZubzyFPI7f7oKAgakMsKYD_y0X_idWczzzQKI182e4gXQ&hl=en&pvq=Cg0vZy8xMXN0dHNsZnliSipwYWxiYXJpIGNlbGVicmF0aW9uIGNvcm5lciw3MjExMDEgbG9jYXRpb26AAQGQAQE&fvr=1&vet=10CAAQoqAOahcKEwjAnv7yw7KYAxUAAAAAHQAAAAAQCQ..i&cs=1&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3a1d45dd644d0b8f:0x664f0c6724e94346"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 bg-sindoor hover:bg-sindoor-deep text-ivory text-sm font-medium px-5 py-3 rounded-full border border-turmeric shadow-sm transition-all active:scale-95">
+                <svg class="w-4 h-4 text-turmeric" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                <span>Open in Google Maps</span>
+              </a>
+
+              <button id="copy-address-btn" type="button"
+                      class="inline-flex items-center gap-2 bg-ivory hover:bg-turmeric-soft/50 text-sindoor-deep text-sm font-semibold px-5 py-3 rounded-full border border-turmeric transition-all active:scale-95">
+                <svg class="w-4 h-4 text-sindoor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>Copy Address</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Embedded Map Frame -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border-2 border-turmeric/70 shadow-md bg-ivory-warm h-72 sm:h-80 relative">
+              <iframe
+                title="Celebration Corner, Palbari, Midnapore Map"
+                src="https://maps.google.com/maps?q=Celebration%20Corner%2C%20Palbari%2C%20Midnapore%2C%20West%20Bengal%20721101&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. INTERACTIVE RSVP & LIVE BLESSINGS WALL (GOOGLE SHEETS CONNECTED)   -->
+  <!-- ===================================================================== -->
+  <section id="blessings" class="py-16 sm:py-24 px-4 bg-ivory-warm/80 border-t border-turmeric/30 reveal-section">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="font-bengali text-sindoor font-semibold text-lg block">আশীর্বাদ ও উপস্থিতি</span>
+        <h2 class="font-playfair font-bold text-3xl sm:text-5xl text-sindoor-deep mt-1">
+          Blessings &amp; RSVP
+        </h2>
+        <p class="font-cormorant italic text-xl text-stone-700 mt-2 max-w-2xl mx-auto">
+          Your presence and heartfelt wishes mean the world to Abhinandan &amp; Mouparna. Leave a blessing on our wedding wall!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Interactive Form -->
+        <div class="lg:col-span-5 ornate-card rounded-3xl p-6 sm:p-8 shadow-royal">
+          <h3 class="font-playfair font-bold text-2xl text-sindoor-deep mb-1">
+            Confirm Presence &amp; Send Wishes
+          </h3>
+          <p class="font-bengali text-sm text-sindoor mb-6">আপনার উপস্থিতি ও শুভকামনা জানান</p>
+
+          <form id="rsvp-form" class="space-y-4">
+            <!-- Guest Name -->
+            <div>
+              <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+                Your Full Name *
+              </label>
+              <input type="text" id="guest-name" required placeholder="e.g., Subhashis Chatterjee & Family"
+                     class="w-full px-4 py-3 rounded-xl bg-ivory border border-turmeric/60 focus:border-sindoor focus:ring-2 focus:ring-sindoor/20 outline-none text-stone-900 text-sm transition-all" />
+            </div>
+
+            <!-- Attendance Status & Guest Count -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="attendance-status" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+                  Attendance
+                </label>
+                <select id="attendance-status"
+                        class="w-full px-3.5 py-3 rounded-xl bg-ivory border border-turmeric/60 focus:border-sindoor focus:ring-2 focus:ring-sindoor/20 outline-none text-stone-900 text-sm">
+                  <option value="Joyfully Attending">Joyfully Attending</option>
+                  <option value="Sending Warm Wishes">Sending Warm Wishes</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+                  Number of Guests
+                </label>
+                <select id="guest-count"
+                        class="w-full px-3.5 py-3 rounded-xl bg-ivory border border-turmeric/60 focus:border-sindoor focus:ring-2 focus:ring-sindoor/20 outline-none text-stone-900 text-sm">
+                  <option value="1 Guest">1 Guest</option>
+                  <option value="2 Guests" selected>2 Guests</option>
+                  <option value="3 Guests">3 Guests</option>
+                  <option value="4+ Family Members">4+ Family Members</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Quick Blessing Chips -->
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">
+                Quick-Insert Traditional Blessings:
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button"
+                        class="blessing-chip text-xs bg-sindoor-light hover:bg-sindoor hover:text-ivory text-sindoor border border-sindoor/30 px-3 py-1.5 rounded-full transition-colors font-bengali">
+                  শুভ বিবাহ! অনেক অনেক শুভেচ্ছা।
+                </button>
+                <button type="button"
+                        class="blessing-chip text-xs bg-sindoor-light hover:bg-sindoor hover:text-ivory text-sindoor border border-sindoor/30 px-3 py-1.5 rounded-full transition-colors font-bengali">
+                  নবদম্পতির জীবন সুখ ও সমৃদ্ধিতে ভরে উঠুক।
+                </button>
+                <button type="button"
+                        class="blessing-chip text-xs bg-turmeric-soft/50 hover:bg-turmeric hover:text-stone-900 text-stone-800 border border-turmeric px-3 py-1.5 rounded-full transition-colors">
+                  Wishing Abhinandan &amp; Mouparna a lifetime of love!
+                </button>
+              </div>
+            </div>
+
+            <!-- Personal Blessing Message -->
+            <div>
+              <label for="blessing-message" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+                Your Blessing Message *
+              </label>
+              <textarea id="blessing-message" rows="3" required
+                        placeholder="Write your heartfelt blessings for Abhinandan & Mouparna..."
+                        class="w-full px-4 py-3 rounded-xl bg-ivory border border-turmeric/60 focus:border-sindoor focus:ring-2 focus:ring-sindoor/20 outline-none text-stone-900 text-sm transition-all"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-sindoor hover:bg-sindoor-deep text-ivory font-semibold py-3.5 px-6 rounded-full border-2 border-turmeric shadow-md transition-all hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
+              <span>Post Blessing &amp; RSVP</span>
+              <span class="text-turmeric">✦</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Live Wall of Blessings -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-4 px-1">
+            <div>
+              <h3 class="font-playfair font-bold text-2xl text-sindoor-deep">Wall of Blessings</h3>
+              <p class="text-xs text-stone-600">Heartfelt wishes from family &amp; friends</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="host-manage-btn" type="button" title="Host Manage Wishes"
+                      class="text-xs font-medium px-3 py-1.5 rounded-full border border-turmeric/70 bg-ivory-card hover:bg-turmeric-soft/50 text-sindoor-deep transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-sindoor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                <span id="host-manage-label">Manage</span>
+              </button>
+              <span id="blessings-count-badge"
+                    class="bg-sindoor text-ivory text-xs font-semibold px-3.5 py-1.5 rounded-full border border-turmeric">
+                3 Blessings
+              </span>
+            </div>
+          </div>
+
+          <!-- Host Moderation Bar (Hidden until unlocked with Host PIN) -->
+          <div id="host-pin-panel" class="hidden mb-4 p-4 rounded-2xl bg-ivory-card border border-sindoor/30 shadow-sm">
+            <div id="host-pin-prompt" class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs font-medium text-stone-700">Enter Host PIN to delete wishes (Default: <code class="text-sindoor font-bold">1102</code>):</span>
+              <div class="flex items-center gap-2">
+                <input id="host-pin-input" type="password" maxlength="8" placeholder="PIN"
+                       class="w-24 px-3 py-1.5 text-xs rounded-lg bg-ivory border border-turmeric focus:border-sindoor outline-none" />
+                <button id="host-pin-unlock-btn" type="button"
+                        class="bg-sindoor hover:bg-sindoor-deep text-ivory text-xs font-semibold px-3.5 py-1.5 rounded-lg transition-colors">
+                  Unlock
+                </button>
+              </div>
+            </div>
+            <div id="host-active-controls" class="hidden flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-paan">✓ Host Delete Mode Active</span>
+              <div class="flex items-center gap-2">
+                <button id="clear-all-wishes-btn" type="button"
+                        class="text-xs font-semibold text-sindoor hover:bg-sindoor hover:text-ivory border border-sindoor/40 px-3 py-1 rounded-lg transition-colors">
+                  Clear All Wishes
+                </button>
+                <button id="host-lock-btn" type="button"
+                        class="text-xs font-medium text-stone-600 hover:text-stone-900 px-2.5 py-1">
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="blessings-wall" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+            <!-- Blessing cards injected dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. TRADITIONAL FOOTER                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-sindoor-deep text-ivory pt-14 pb-20 sm:pb-14 px-4 text-center relative overflow-hidden">
+    <div class="max-w-3xl mx-auto relative z-10">
+      <!-- Monogram Crest -->
+      <div class="w-16 h-16 mx-auto rounded-full bg-sindoor border-2 border-turmeric flex items-center justify-center shadow-lg mb-4">
+        <span class="font-playfair font-bold text-xl text-ivory">A<span class="text-turmeric mx-1">♥</span>M</span>
+      </div>
+
+      <p class="font-galada text-3xl sm:text-4xl text-turmeric mb-2">
+        অভিনন্দন ও মৌপর্ণা
+      </p>
+      <p class="font-playfair text-xl sm:text-2xl tracking-wide text-ivory/95">
+        Abhinandan &amp; Mouparna
+      </p>
+
+      <div class="flex items-center justify-center gap-3 my-5">
+        <span class="h-[1px] w-12 bg-turmeric/50"></span>
+        <span class="text-xs uppercase tracking-[0.2em] text-turmeric-soft">
+          11.02.2027 • Celebration Corner, Palbari, Midnapore
+        </span>
+        <span class="h-[1px] w-12 bg-turmeric/50"></span>
+      </div>
+
+      <p class="font-bengali text-sm text-ivory/80">
+        আপনাদের সাদর উপস্থিতি ও আশীর্বাদ আমাদের একান্ত কাম্য।
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bottom Traditional Laal Paar Saree Border -->
+  <div class="laal-paar-border"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: GOOGLE SHEETS SYNC, WEDDING MUSIC, COUNTDOWN & .ICS -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * HOST CONFIGURATION: GOOGLE SHEETS LIVE SYNC (ZERO DATABASE)
+     * Paste your deployed Google Apps Script Web App URL between the quotes
+     * below so every visitor automatically syncs with your "Blessings" Sheet
+     * (ID: 1biE618NRhtU6GOiH4eXRyfEbGO0u2SbMIlpxzR2doX0).
+     * =========================================================================
+     */
+    const GOOGLE_SHEET_SCRIPT_URL = "";
+    const HOST_MODERATION_PIN = "1102"; // Change this 4-digit PIN anytime
+
+    /**
+     * =========================================================================
+     * EASY MUSIC CHANGE:
+     * Paste your MP3 file path (e.g., "./sanai.mp3") or direct MP3 link below.
+     * Leave "" (empty) to use the built-in Bengali Biyer Sanai melody!
+     * =========================================================================
+     */
+    const SANAI_AUDIO_URL = "\music\\বিয়ের সানাই.mp3";
+
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+       * 1. Toast Notification Helper (Replaces alert)
+       * ------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast-notification');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('-translate-y-24', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+          toastEl.classList.add('-translate-y-24', 'opacity-0');
+        }, 3600);
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. Background Music Controller (Custom MP3 + Built-in Sanai Fallback)
+       *    Place your own "sanai.mp3" in the same folder, set SANAI_AUDIO_URL
+       *    above, or change <audio id="bg-sanai-audio" src="..."> in HTML.
+       * ------------------------------------------------------------------- */
+      const bgAudioEl = document.getElementById('bg-sanai-audio');
+      const customAudioEl = document.getElementById('custom-sanai-audio');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const musicStatusText = document.getElementById('music-status-text');
+      const volumeSlider = document.getElementById('music-volume');
+      const eqBars = document.querySelectorAll('.eq-bar');
+
+      let activeAudioEl = null;
+      let usingCustomAudioFile = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let isPlaying = false;
+      let melodyTimer = null;
+      let rhythmTimer = null;
+      let droneOscillators = [];
+
+      if (SANAI_AUDIO_URL && customAudioEl) {
+        customAudioEl.src = SANAI_AUDIO_URL;
+        activeAudioEl = customAudioEl;
+      } else if (bgAudioEl) {
+        activeAudioEl = bgAudioEl;
+      }
+
+      if (activeAudioEl) {
+        activeAudioEl.volume = volumeSlider.value / 100;
+      }
+
+      // Auspicious Bengali Biyer Sanai Scale (Raga Yaman / Bilawal wedding ragas, Sa = C#4 / 277.18 Hz)
+      const NOTES = {
+        Pa3: 207.65,
+        Dha3: 233.08,
+        Ni3: 261.63,
+        Sa:  277.18,
+        Re:  311.13,
+        Ga:  349.23,
+        MaT: 392.00, // Tivra Madhyam
+        Pa:  415.30,
+        Dha: 466.16,
+        Ni:  523.25,
+        Sa5: 554.37,
+        Re5: 622.25,
+        Ga5: 698.46
+      };
+
+      // Traditional Bengali Wedding Sanai Melody Phrases [freq, durationSec, slideFromFreq]
+      const SANAI_PHRASES = [
+        // Alap / Opening Call of the Sanai
+        [NOTES.Pa3, 0.55, null], [NOTES.Ni3, 0.65, NOTES.Dha3], [NOTES.Re, 0.85, NOTES.Sa],
+        [NOTES.Ga, 1.15, NOTES.Re], [NOTES.MaT, 0.55, NOTES.Ga], [NOTES.Pa, 1.65, NOTES.MaT],
+        // Joyful Wedding Theme (Biyer Sur)
+        [NOTES.Pa, 0.45, null], [NOTES.Dha, 0.45, NOTES.Pa], [NOTES.Ni, 0.65, NOTES.Dha],
+        [NOTES.Sa5, 1.35, NOTES.Ni], [NOTES.Ni, 0.45, NOTES.Sa5], [NOTES.Dha, 0.55, NOTES.Ni],
+        [NOTES.Pa, 0.95, NOTES.Dha], [NOTES.MaT, 0.50, NOTES.Pa], [NOTES.Ga, 1.10, NOTES.MaT],
+        // Ascending Flourish
+        [NOTES.Ga, 0.45, null], [NOTES.MaT, 0.45, NOTES.Ga], [NOTES.Pa, 0.50, NOTES.MaT],
+        [NOTES.Dha, 0.50, NOTES.Pa], [NOTES.Ni, 0.55, NOTES.Dha], [NOTES.Sa5, 0.75, NOTES.Ni],
+        [NOTES.Re5, 0.65, NOTES.Sa5], [NOTES.Ga5, 1.15, NOTES.Re5], [NOTES.Re5, 0.55, NOTES.Ga5],
+        [NOTES.Sa5, 1.35, NOTES.Re5],
+        // Graceful Cadence back to Sa
+        [NOTES.Ni, 0.55, NOTES.Sa5], [NOTES.Dha, 0.55, NOTES.Ni], [NOTES.Pa, 0.75, NOTES.Dha],
+        [NOTES.MaT, 0.50, NOTES.Pa], [NOTES.Ga, 0.65, NOTES.MaT], [NOTES.Re, 0.70, NOTES.Ga],
+        [NOTES.Ni3, 0.65, NOTES.Re], [NOTES.Sa, 2.20, NOTES.Ni3]
+      ];
+      let noteIndex = 0;
+      let beatStep = 0;
+
+      function initAudioEngine() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime((volumeSlider.value / 100) * 0.45, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+
+      function startTanpuraDrone() {
+        stopTanpuraDrone();
+        // Rich Tanpura Drone on Pa3 (207.65 Hz) & Sa (277.18 Hz)
+        const droneFreqs = [NOTES.Pa3, NOTES.Sa];
+        droneFreqs.forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(340, audioCtx.currentTime);
+          filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.065, audioCtx.currentTime + 1.5);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start();
+          droneOscillators.push({ osc, gain });
+        });
+      }
+
+      function stopTanpuraDrone() {
+        droneOscillators.forEach(({ osc, gain }) => {
+          try {
+            gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+            osc.stop(audioCtx.currentTime + 0.5);
+          } catch (e) {}
+        });
+        droneOscillators = [];
+      }
+
+      // Double-Reed Sanai Tone Generator with Formant Peaks & Vibrato
+      function playSanaiNote(freq, duration, slideFrom) {
+        if (!isPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const startFreq = slideFrom || freq;
+
+        // Primary double-reed sawtooth + nasal pulse harmonic
+        const reed1 = audioCtx.createOscillator();
+        const reed2 = audioCtx.createOscillator();
+        reed1.type = 'sawtooth';
+        reed2.type = 'square';
+
+        reed1.frequency.setValueAtTime(startFreq, now);
+        reed2.frequency.setValueAtTime(startFreq * 1.003, now);
+
+        // Classical Meend (smooth pitch glide into target swara)
+        if (slideFrom) {
+          reed1.frequency.exponentialRampToValueAtTime(freq, now + Math.min(0.16, duration * 0.35));
+          reed2.frequency.exponentialRampToValueAtTime(freq * 1.003, now + Math.min(0.16, duration * 0.35));
+        }
+
+        // Expressive Vibrato (Gamaka) on sustained notes
+        const vibrato = audioCtx.createOscillator();
+        const vibratoGain = audioCtx.createGain();
+        vibrato.frequency.setValueAtTime(5.6, now);
+        vibratoGain.gain.setValueAtTime(0, now);
+        vibratoGain.gain.linearRampToValueAtTime(freq * 0.011, now + 0.25);
+        vibrato.connect(vibratoGain);
+        vibratoGain.connect(reed1.frequency);
+        vibratoGain.connect(reed2.frequency);
+
+        // Sanai Acoustic Bore Formant Filters (characteristic nasal brassy warmth)
+        const formant1 = audioCtx.createBiquadFilter();
+        formant1.type = 'bandpass';
+        formant1.frequency.setValueAtTime(1150, now);
+        formant1.Q.setValueAtTime(2.8, now);
+
+        const formant2 = audioCtx.createBiquadFilter();
+        formant2.type = 'bandpass';
+        formant2.frequency.setValueAtTime(2350, now);
+        formant2.Q.setValueAtTime(3.2, now);
+
+        const lowBody = audioCtx.createBiquadFilter();
+        lowBody.type = 'lowpass';
+        lowBody.frequency.setValueAtTime(freq * 3.2, now);
+
+        const reedMix = audioCtx.createGain();
+        reedMix.gain.setValueAtTime(0.55, now);
+        const sqMix = audioCtx.createGain();
+        sqMix.gain.setValueAtTime(0.18, now);
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.exponentialRampToValueAtTime(0.28, now + 0.09);
+        env.gain.setValueAtTime(0.24, now + duration * 0.72);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.14);
+
+        reed1.connect(reedMix);
+        reed2.connect(sqMix);
+
+        reedMix.connect(formant1);
+        reedMix.connect(formant2);
+        reedMix.connect(lowBody);
+        sqMix.connect(formant1);
+
+        formant1.connect(env);
+        formant2.connect(env);
+        lowBody.connect(env);
+        env.connect(masterGain);
+
+        reed1.start(now);
+        reed2.start(now);
+        vibrato.start(now);
+
+        const stopTime = now + duration + 0.18;
+        reed1.stop(stopTime);
+        reed2.stop(stopTime);
+        vibrato.stop(stopTime);
+      }
+
+      // Soft Rhythmic Duggi / Tabla Accompaniment (Kaharwa 8-beat wedding groove)
+      function playDuggiPulse(isBass) {
+        if (!isPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        if (isBass) {
+          // Resonant Duggi / Bayan thump on Sa3
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.exponentialRampToValueAtTime(69.3, now + 0.18);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+        } else {
+          // Crisp Tabla Na / Tin stroke
+          osc.frequency.setValueAtTime(415.3, now);
+          osc.frequency.exponentialRampToValueAtTime(277.18, now + 0.09);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        }
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      function scheduleNextSanaiNote() {
+        if (!isPlaying) return;
+        const [freq, dur, slideFrom] = SANAI_PHRASES[noteIndex];
+        playSanaiNote(freq, dur, slideFrom);
+        noteIndex = (noteIndex + 1) % SANAI_PHRASES.length;
+        melodyTimer = setTimeout(scheduleNextSanaiNote, dur * 1000);
+      }
+
+      function scheduleDuggiBeat() {
+        if (!isPlaying) return;
+        // Kaharwa pattern: Dha (bass) - Ge (soft) - Na (treble) - Tin (treble)
+        const pattern = [true, false, false, true, false, false, false, false];
+        if (pattern[beatStep % pattern.length]) {
+          playDuggiPulse(beatStep % 4 === 0);
+        }
+        beatStep++;
+        rhythmTimer = setTimeout(scheduleDuggiBeat, 360);
+      }
+
+      function setMusicUIState(playing) {
+        if (playing) {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          musicStatusText.textContent = 'বিয়ের সানাই • Playing';
+          eqBars.forEach(bar => bar.classList.remove('paused'));
+        } else {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          musicStatusText.textContent = 'Paused • Tap for Sanai';
+          eqBars.forEach(bar => bar.classList.add('paused'));
+        }
+      }
+
+      function toggleMusic() {
+        // 1. Try playing your custom MP3 file ("sanai.mp3" or SANAI_AUDIO_URL) first
+        if (!isPlaying && activeAudioEl) {
+          const playPromise = activeAudioEl.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                usingCustomAudioFile = true;
+                isPlaying = true;
+                setMusicUIState(true);
+                showToast('Playing auspicious Bengali Biyer Sanai...');
+              })
+              .catch(() => {
+                // Fallback to built-in Web Audio Sanai if sanai.mp3 is not added yet
+                startBuiltInSanai();
+              });
+            return;
+          }
+        }
+
+        if (isPlaying && usingCustomAudioFile && activeAudioEl) {
+          activeAudioEl.pause();
+          isPlaying = false;
+          setMusicUIState(false);
+          return;
+        }
+
+        // 2. Toggle Built-in Web Audio Sanai Fallback
+        if (!isPlaying) {
+          startBuiltInSanai();
+        } else {
+          isPlaying = false;
+          clearTimeout(melodyTimer);
+          clearTimeout(rhythmTimer);
+          stopTanpuraDrone();
+          setMusicUIState(false);
+        }
+      }
+
+      function startBuiltInSanai() {
+        usingCustomAudioFile = false;
+        initAudioEngine();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        startTanpuraDrone();
+        scheduleNextSanaiNote();
+        scheduleDuggiBeat();
+        setMusicUIState(true);
+        showToast('Playing auspicious Bengali Biyer Sanai...');
+      }
+
+      musicToggleBtn.addEventListener('click', toggleMusic);
+
+      volumeSlider.addEventListener('input', (e) => {
+        const vol = e.target.value / 100;
+        if (activeAudioEl) {
+          activeAudioEl.volume = vol;
+        }
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(vol * 0.45, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 3. Mobile Menu Toggle & Venue Address Copy
+       * ------------------------------------------------------------------- */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      const copyAddressBtn = document.getElementById('copy-address-btn');
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', () => {
+          const fullAddress = 'Celebration Corner, Palbari, C82H+M49, Midnapore, West Bengal 721101';
+          const tempInput = document.createElement('textarea');
+          tempInput.value = fullAddress;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Venue address copied to clipboard!');
+          } catch (err) {
+            showToast('Celebration Corner, Palbari, Midnapore 721101');
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 4. Live Countdown Timer to 11th February, 2027 (7:00 PM IST)
+       * ------------------------------------------------------------------- */
+      const weddingTargetDate = new Date('2027-02-11T19:00:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+      const cdStatus = document.getElementById('countdown-status');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = weddingTargetDate - now;
+
+        if (distance <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          cdStatus.textContent = 'শুভ বিবাহ সম্পন্ন! Celebrating the union of Abhinandan & Mouparna!';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* -------------------------------------------------------------------
+       * 5. Save the Date (.ics Calendar File Generator)
+       * ------------------------------------------------------------------- */
+      const saveDateBtn = document.getElementById('save-date-btn');
+      saveDateBtn.addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Abhinandan & Mouparna Wedding//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          'DTSTART:20270211T040000Z',
+          'DTEND:20270211T173000Z',
+          'SUMMARY:শুভ বিবাহ | Abhinandan & Mouparna Wedding',
+          'DESCRIPTION:You are cordially invited to the auspicious Bengali wedding of Abhinandan & Mouparna at Celebration Corner, Palbari, Midnapore.',
+          'LOCATION:Celebration Corner, Palbari, C82H+M49, Midnapore, West Bengal 721101',
+          'STATUS:CONFIRMED',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Abhinandan_Mouparna_Wedding_11Feb2027.ics');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast('Calendar invite downloaded for 11th February, 2027!');
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. Google Sheets Sync & Interactive Blessings Wall
+       * ------------------------------------------------------------------- */
+      const STORAGE_KEY = 'abhinandan_mouparna_blessings_v2';
+      const rsvpForm = document.getElementById('rsvp-form');
+      const guestNameInput = document.getElementById('guest-name');
+      const attendanceSelect = document.getElementById('attendance-status');
+      const guestCountSelect = document.getElementById('guest-count');
+      const blessingTextarea = document.getElementById('blessing-message');
+      const blessingsWall = document.getElementById('blessings-wall');
+      const blessingsCountBadge = document.getElementById('blessings-count-badge');
+      const blessingChips = document.querySelectorAll('.blessing-chip');
+
+      // Host Moderation Elements
+      const hostManageBtn = document.getElementById('host-manage-btn');
+      const hostPinPanel = document.getElementById('host-pin-panel');
+      const hostPinPrompt = document.getElementById('host-pin-prompt');
+      const hostPinInput = document.getElementById('host-pin-input');
+      const hostPinUnlockBtn = document.getElementById('host-pin-unlock-btn');
+      const hostActiveControls = document.getElementById('host-active-controls');
+      const clearAllWishesBtn = document.getElementById('clear-all-wishes-btn');
+      const hostLockBtn = document.getElementById('host-lock-btn');
+      let isHostMode = false;
+
+      const DEFAULT_BLESSINGS = [
+        {
+          name: 'Dr. Debashis & Sutapa Mukherjee',
+          status: 'Joyfully Attending',
+          guests: '4+ Family Members',
+          message: 'শুভ বিবাহ! অভিনন্দন ও মৌপর্ণার নতুন জীবন ভালোবাসা, সুখ ও সমৃদ্ধিতে ভরে উঠুক। অনেক অনেক আশীর্বাদ রইল।',
+          date: '11 Feb 2027'
+        },
+        {
+          name: 'Anirban & Priyanka Sen',
+          status: 'Joyfully Attending',
+          guests: '2 Guests',
+          message: 'Heartiest congratulations to Abhinandan & Mouparna! Counting down the days to celebrate with you in Midnapore.',
+          date: '11 Feb 2027'
+        },
+        {
+          name: 'Bimalendu & Malati Roy',
+          status: 'Sending Warm Wishes',
+          guests: '2 Guests',
+          message: 'নবদম্পতির আগামী দিনের পথচলা সুন্দর ও মঙ্গলময় হোক। ভগবানের আশীর্বাদ সর্বদা তোমাদের সাথে থাকুক।',
+          date: '11 Feb 2027'
+        }
+      ];
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function loadBlessings() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved !== null) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.error('Error reading saved blessings:', err);
+        }
+        return [...DEFAULT_BLESSINGS];
+      }
+
+      function saveBlessings(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          console.error('Error saving blessings:', err);
+        }
+      }
+
+      function renderBlessings(list) {
+        blessingsCountBadge.textContent = `${list.length} Blessing${list.length === 1 ? '' : 's'}`;
+        blessingsWall.innerHTML = '';
+
+        if (list.length === 0) {
+          blessingsWall.innerHTML = `
+            <div class="ornate-card rounded-2xl p-8 text-center text-stone-500 text-sm">
+              No wishes on the wall yet. Be the first to bless Abhinandan &amp; Mouparna!
+            </div>
+          `;
+          return;
+        }
+
+        list.forEach((item, index) => {
+          const card = document.createElement('div');
+          card.className = 'ornate-card rounded-2xl p-5 sm:p-6 shadow-sm transition-all';
+
+          const isAttending = item.status === 'Joyfully Attending';
+          const badgeClass = isAttending
+            ? 'bg-paan-light text-paan border-paan/30'
+            : 'bg-turmeric-soft/60 text-turmeric-deep border-turmeric/40';
+
+          const deleteButtonHtml = isHostMode
+            ? `<button type="button" data-delete-idx="${index}" title="Delete this wish"
+                       class="delete-wish-btn text-xs font-semibold text-sindoor hover:bg-sindoor hover:text-ivory border border-sindoor/40 px-2.5 py-1 rounded-full transition-colors">
+                 Delete
+               </button>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div>
+                <h4 class="font-playfair font-bold text-lg text-sindoor-deep">${escapeHtml(item.name)}</h4>
+                <span class="text-xs text-stone-500">${escapeHtml(item.guests || '')}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full border ${badgeClass}">
+                  ${escapeHtml(item.status)}
+                </span>
+                ${deleteButtonHtml}
+              </div>
+            </div>
+            <p class="font-bengali text-stone-700 text-sm sm:text-base leading-relaxed">
+              “${escapeHtml(item.message)}”
+            </p>
+          `;
+          blessingsWall.appendChild(card);
         });
 
-        // --- 2. Lightbox Zoom & Navigation ---
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        let isZoomed = false;
-
-        function openLightbox(container) {
-            const imgEl = container.querySelector('img');
-            // Resolve src if image hasn't been loaded via data-src yet
-            const imgSrc = imgEl.src || imgEl.getAttribute('data-src');
-            const imgAlt = imgEl.alt;
-            
-            lightboxImg.src = imgSrc;
-            lightboxImg.alt = imgAlt;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Lock background scrolling
-            resetZoom();
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = ''; // Restore background scrolling
-            resetZoom();
-        }
-
-        function closeLightboxOnBg(event) {
-            if (event.target === lightbox) {
-                closeLightbox();
-            }
-        }
-
-        function toggleZoom() {
-            isZoomed = !isZoomed;
-            if (isZoomed) {
-                lightboxImg.classList.add('zoomed');
-            } else {
-                lightboxImg.classList.remove('zoomed');
-            }
-        }
-
-        function resetZoom() {
-            isZoomed = false;
-            lightboxImg.classList.remove('zoomed');
-        }
-
-        // Close on Escape Key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-                closeLightbox();
-            }
-        });
-
-        // --- 3. Optimized Dynamic Load View More ---
-        function toggleViewMore(containerId, buttonEl) {
-            const extraContainer = document.getElementById(containerId);
-            const isExpanded = extraContainer.classList.contains('expanded');
-
-            if (isExpanded) {
-                extraContainer.classList.remove('expanded');
-                buttonEl.textContent = 'View More Photos';
-            } else {
-                // Dynamically swap data-src to src only when expanding section
-                const hiddenImages = extraContainer.querySelectorAll('img[data-src]');
-                hiddenImages.forEach(img => {
-                    img.src = img.getAttribute('data-src');
-                    img.removeAttribute('data-src');
-                });
-
-                extraContainer.classList.add('expanded');
-                buttonEl.textContent = 'View Less ⬆';
-            }
-        }
-
-        // --- 4. Background Music Controller ---
-        const bgMusic = document.getElementById('bgMusic');
-
-        function playAudio() {
-            bgMusic.play().then(() => {
-                document.removeEventListener('click', playAudio);
-                document.removeEventListener('touchstart', playAudio);
-            }).catch(() => {
-                // Autoplay blocked by browser policy; user interaction will trigger playback
+        if (isHostMode) {
+          blessingsWall.querySelectorAll('.delete-wish-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-delete-idx'));
+              const removed = currentBlessings.splice(idx, 1)[0];
+              saveBlessings(currentBlessings);
+              renderBlessings(currentBlessings);
+              showToast(`Removed wish from ${removed ? removed.name : 'guest'}.`);
             });
+          });
         }
+      }
 
-        window.addEventListener('load', playAudio);
-        document.addEventListener('click', playAudio);
-        document.addEventListener('touchstart', playAudio);
+      let currentBlessings = loadBlessings();
+      renderBlessings(currentBlessings);
 
-        function toggleMusic(event) {
-            event.stopPropagation();
-            const btn = document.getElementById('musicToggleBtn');
-            if (bgMusic.paused) {
-                bgMusic.play();
-                btn.textContent = '🎵 Pause Music';
-            } else {
-                bgMusic.pause();
-                btn.textContent = '🔇 Play Music';
+      // Host Manage Toggle & PIN Unlock Handlers
+      hostManageBtn.addEventListener('click', () => {
+        hostPinPanel.classList.toggle('hidden');
+        if (!hostPinPanel.classList.contains('hidden') && !isHostMode) {
+          hostPinInput.focus();
+        }
+      });
+
+      function unlockHostMode() {
+        if (hostPinInput.value.trim() === HOST_MODERATION_PIN) {
+          isHostMode = true;
+          hostPinInput.value = '';
+          hostPinPrompt.classList.add('hidden');
+          hostActiveControls.classList.remove('hidden');
+          renderBlessings(currentBlessings);
+          showToast('Host delete mode unlocked.');
+        } else {
+          showToast('Incorrect Host PIN.');
+        }
+      }
+
+      hostPinUnlockBtn.addEventListener('click', unlockHostMode);
+      hostPinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          unlockHostMode();
+        }
+      });
+
+      clearAllWishesBtn.addEventListener('click', () => {
+        currentBlessings = [];
+        saveBlessings(currentBlessings);
+        renderBlessings(currentBlessings);
+        showToast('All wishes cleared from the wall.');
+      });
+
+      hostLockBtn.addEventListener('click', () => {
+        isHostMode = false;
+        hostActiveControls.classList.add('hidden');
+        hostPinPrompt.classList.remove('hidden');
+        hostPinPanel.classList.add('hidden');
+        renderBlessings(currentBlessings);
+      });
+
+      // Fetch live entries from Google Sheet if configured
+      if (GOOGLE_SHEET_SCRIPT_URL) {
+        fetch(GOOGLE_SHEET_SCRIPT_URL)
+          .then((res) => res.json())
+          .then((data) => {
+            if (Array.isArray(data) && data.length > 0) {
+              currentBlessings = [...data.reverse(), ...DEFAULT_BLESSINGS];
+              saveBlessings(currentBlessings);
+              renderBlessings(currentBlessings);
             }
+          })
+          .catch((err) => console.warn('Google Sheet fetch skipped:', err));
+      }
+
+      // Quick-insert blessing chips
+      blessingChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          blessingTextarea.value = chip.textContent.trim();
+          blessingTextarea.focus();
+        });
+      });
+
+      // Handle RSVP & Blessing Submission
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = guestNameInput.value.trim();
+        const status = attendanceSelect.value;
+        const guests = guestCountSelect.value;
+        const message = blessingTextarea.value.trim();
+
+        if (!name || !message) {
+          showToast('Please enter your name and a blessing message.');
+          return;
         }
-    </script>
+
+        const newEntry = {
+          name,
+          status,
+          guests,
+          message,
+          date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+        };
+
+        currentBlessings.unshift(newEntry);
+        saveBlessings(currentBlessings);
+        renderBlessings(currentBlessings);
+
+        // Sync to Google Sheets Web App if URL is provided
+        if (GOOGLE_SHEET_SCRIPT_URL) {
+          fetch(GOOGLE_SHEET_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newEntry)
+          }).catch((err) => console.warn('Sheet sync error:', err));
+        }
+
+        rsvpForm.reset();
+        guestCountSelect.value = '2 Guests';
+        showToast(`ধন্যবাদ ${name}! Your blessing has been posted.`);
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. Scroll Reveal Intersection Observer
+       * ------------------------------------------------------------------- */
+      const revealSections = document.querySelectorAll('.reveal-section');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealSections.forEach((sec) => revealObserver.observe(sec));
+
+      /* -------------------------------------------------------------------
+       * 8. Ambient Floating Marigold Petals Canvas Animation
+       * ------------------------------------------------------------------- */
+      const canvas = document.getElementById('marigold-canvas');
+      const ctx = canvas.getContext('2d');
+      let petals = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const PETAL_COLORS = [
+        'rgba(230, 157, 0, 0.45)',
+        'rgba(212, 175, 55, 0.42)',
+        'rgba(196, 30, 30, 0.25)',
+        'rgba(244, 180, 26, 0.40)'
+      ];
+
+      function createPetals() {
+        const count = window.innerWidth < 640 ? 14 : 24;
+        petals = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: 4 + Math.random() * 5,
+          speedY: 0.35 + Math.random() * 0.65,
+          speedX: (Math.random() - 0.5) * 0.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.02,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+        }));
+      }
+      createPetals();
+
+      function animatePetals() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        petals.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.25;
+          p.angle += p.spin;
+
+          if (p.y > canvas.height + 10) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x > canvas.width + 10) p.x = -10;
+          if (p.x < -10) p.x = canvas.width + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(animatePetals);
+      }
+
+      animatePetals();
+    });
+  </script>
 </body>
 </html>
