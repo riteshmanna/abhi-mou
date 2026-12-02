@@ -182,6 +182,33 @@
     </div>
   </div>
 
+  <!-- Auspicious Welcome Curtain (Unlocks Browser Audio Immediately on Tap/Scroll) -->
+  <div id="welcome-curtain"
+       class="fixed inset-0 z-50 bg-sindoor-deep/95 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-700">
+    <div class="max-w-md w-full bg-ivory-card border-2 border-turmeric rounded-3xl p-7 sm:p-9 text-center shadow-2xl relative overflow-hidden">
+      <p class="font-bengali text-sindoor font-semibold text-base sm:text-lg">
+        ॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥
+      </p>
+      <h2 class="font-galada text-4xl sm:text-5xl text-sindoor mt-2">
+        শুভ বিবাহ
+      </h2>
+      <p class="font-playfair font-bold text-2xl sm:text-3xl text-sindoor-deep mt-2">
+        Abhinandan &amp; Mouparna
+      </p>
+      <p class="font-bengali text-base text-sindoor font-medium mt-1">
+        অভিনন্দন ও মৌপর্ণা
+      </p>
+      <p class="text-xs uppercase tracking-[0.2em] text-stone-600 mt-3 mb-6">
+        11th February, 2027 • Palbari, Midnapore
+      </p>
+      <button id="enter-invitation-btn" type="button"
+              class="w-full bg-sindoor hover:bg-sindoor-deep text-ivory font-semibold py-3.5 px-6 rounded-full border-2 border-turmeric shadow-lg transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5">
+        <span class="text-turmeric">♪</span>
+        <span>Open Invitation</span>
+      </button>
+    </div>
+  </div>
+
   <!-- Optional Custom MP3 Audio Element (Controlled via SANAI_AUDIO_URL in JS below) -->
   <audio id="custom-sanai-audio" autoplay playsinline loop preload="auto"></audio>
 
@@ -917,7 +944,6 @@
             <button type="submit"
                     class="w-full bg-sindoor hover:bg-sindoor-deep text-ivory font-semibold py-3.5 px-6 rounded-full border-2 border-turmeric shadow-md transition-all hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
               <span>Post Blessing &amp; RSVP</span>
-              <span class="text-turmeric">✦</span>
             </button>
           </form>
         </div>
@@ -1079,6 +1105,8 @@
       const musicStatusText = document.getElementById('music-status-text');
       const volumeSlider = document.getElementById('music-volume');
       const eqBars = document.querySelectorAll('.eq-bar');
+      const welcomeCurtain = document.getElementById('welcome-curtain');
+      const enterInvitationBtn = document.getElementById('enter-invitation-btn');
 
       let activeAudioEl = null;
       let usingCustomAudioFile = false;
@@ -1415,13 +1443,27 @@
         toggleMusic();
       });
 
+      function dismissWelcomeCurtain() {
+        if (!welcomeCurtain || welcomeCurtain.classList.contains('hidden')) return;
+        welcomeCurtain.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => welcomeCurtain.classList.add('hidden'), 650);
+      }
+
+      if (enterInvitationBtn) {
+        enterInvitationBtn.addEventListener('click', () => {
+          userManuallyPaused = false;
+          startAutoPlayMusic(false);
+          dismissWelcomeCurtain();
+        });
+      }
+
       // Attempt immediate autoplay on load and window load
       startAutoPlayMusic(false);
       window.addEventListener('load', () => startAutoPlayMusic(false), { once: true });
 
-      // Modern browsers (Chrome/Safari/Edge) block unmuted audio until any user gesture on the page.
-      // Unlock automatically on the very first tap, click, scroll, or key press anywhere.
-      const autoUnlockEvents = ['pointerdown', 'click', 'touchstart', 'keydown', 'scroll'];
+      // Modern browsers (Chrome/Safari/Edge) block unmuted audio until a user activation gesture.
+      // Listen on document + window across pointer, touch, wheel, scroll, and keyboard events.
+      const autoUnlockEvents = ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'touchmove', 'wheel', 'scroll', 'keydown'];
       function handleFirstUserInteraction() {
         if (!isPlaying && !userManuallyPaused) {
           startAutoPlayMusic(false);
@@ -1430,15 +1472,20 @@
           activeAudioEl.muted = false;
           activeAudioEl.volume = volumeSlider.value / 100;
         }
+        if (isPlaying) {
+          dismissWelcomeCurtain();
+        }
         if (isPlaying || userManuallyPaused) {
-          autoUnlockEvents.forEach(evt =>
-            window.removeEventListener(evt, handleFirstUserInteraction)
-          );
+          autoUnlockEvents.forEach(evt => {
+            window.removeEventListener(evt, handleFirstUserInteraction, true);
+            document.removeEventListener(evt, handleFirstUserInteraction, true);
+          });
         }
       }
-      autoUnlockEvents.forEach(evt =>
-        window.addEventListener(evt, handleFirstUserInteraction, { passive: true })
-      );
+      autoUnlockEvents.forEach(evt => {
+        window.addEventListener(evt, handleFirstUserInteraction, { passive: true, capture: true });
+        document.addEventListener(evt, handleFirstUserInteraction, { passive: true, capture: true });
+      });
 
       volumeSlider.addEventListener('input', (e) => {
         const vol = e.target.value / 100;
