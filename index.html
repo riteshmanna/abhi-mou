@@ -183,7 +183,7 @@
   </div>
 
   <!-- Optional Custom MP3 Audio Element (Controlled via SANAI_AUDIO_URL in JS below) -->
-  <audio id="custom-sanai-audio" loop preload="auto"></audio>
+  <audio id="custom-sanai-audio" autoplay playsinline loop preload="auto"></audio>
 
   <!-- Floating Bengali Wedding Music Controller Pill (Bottom-Right) -->
   <div id="music-player-pill"
@@ -191,7 +191,7 @@
     <!-- =================================================================== -->
     <!-- CHANGE YOUR BACKGROUND MUSIC FILE HERE (e.g. src="sanai.mp3")       -->
     <!-- =================================================================== -->
-    <audio id="bg-sanai-audio" src="sanai.mp3" loop preload="auto"></audio>
+    <audio id="bg-sanai-audio" src="music/বিয়ের সানাই.mp3" autoplay playsinline loop preload="auto"></audio>
 
     <!-- Play / Pause Button -->
     <button id="music-toggle-btn" type="button" aria-label="Play or Pause Bengali Wedding Melody"
@@ -221,7 +221,7 @@
       </div>
       <div class="flex items-center gap-2 mt-1">
         <span id="music-status-text" class="text-[10px] uppercase tracking-wider text-ivory/80">
-          Tap to Play Melody
+          Starting Sanai...
         </span>
         <input id="music-volume" type="range" min="0" max="100" value="65" aria-label="Music Volume"
                class="hidden sm:block w-14 h-1 bg-ivory/25 rounded-lg appearance-none cursor-pointer accent-turmeric" />
@@ -531,7 +531,7 @@
         </h2>
 
         <!-- =============================================================== -->
-        <!-- COUPLE PHOTO FRAME (Replace src="couple.jpg" with your photo)   -->
+        <!-- COUPLE PHOTO FRAME                                              -->
         <!-- =============================================================== -->
         <div class="my-6 max-w-md mx-auto">
           <div class="relative p-2 rounded-3xl bg-gradient-to-br from-turmeric via-ivory-card to-sindoor/40 shadow-gold border border-turmeric">
@@ -577,9 +577,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
         <!-- Groom Card: Abhinandan -->
         <div class="ornate-card rounded-3xl p-7 sm:p-9 shadow-gold flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-          <!-- ============================================================= -->
-          <!-- GROOM PHOTO (Replace src="groom.jpg" with Abhinandan's photo) -->
-          <!-- ============================================================= -->
+          <!-- GROOM PHOTO -->
           <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-b from-turmeric to-sindoor mb-5 shadow-md relative">
             <img src="images/ring/ring_16.webp"
                  onerror="this.onerror=null;this.src='https://placehold.co/400x400/F7EFE2/9E1414?text=Abhinandan';"
@@ -599,9 +597,7 @@
 
         <!-- Bride Card: Mouparna -->
         <div class="ornate-card rounded-3xl p-7 sm:p-9 shadow-gold flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-          <!-- ============================================================= -->
-          <!-- BRIDE PHOTO (Replace src="bride.jpg" with Mouparna's photo)   -->
-          <!-- ============================================================= -->
+          <!-- BRIDE PHOTO -->
           <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-b from-turmeric to-sindoor mb-5 shadow-md relative">
             <img src="images/ring/ring_17.webp"
                  onerror="this.onerror=null;this.src='https://placehold.co/400x400/FDF2F2/9E1414?text=Mouparna';"
@@ -948,12 +944,12 @@
             </div>
           </div>
 
-          <!-- Host Moderation Bar (Hidden until unlocked with Host PIN) -->
+          <!-- Host Moderation Bar (PIN is completely hidden) -->
           <div id="host-pin-panel" class="hidden mb-4 p-4 rounded-2xl bg-ivory-card border border-sindoor/30 shadow-sm">
             <div id="host-pin-prompt" class="flex flex-wrap items-center justify-between gap-3">
-              <span class="text-xs font-medium text-stone-700">Enter Host PIN to delete wishes (Default: <code class="text-sindoor font-bold">1102</code>):</span>
+              <span class="text-xs font-medium text-stone-700">Enter Host PIN to manage or delete wishes:</span>
               <div class="flex items-center gap-2">
-                <input id="host-pin-input" type="password" maxlength="8" placeholder="PIN"
+                <input id="host-pin-input" type="password" maxlength="8" placeholder="••••" autocomplete="off"
                        class="w-24 px-3 py-1.5 text-xs rounded-lg bg-ivory border border-turmeric focus:border-sindoor outline-none" />
                 <button id="host-pin-unlock-btn" type="button"
                         class="bg-sindoor hover:bg-sindoor-deep text-ivory text-xs font-semibold px-3.5 py-1.5 rounded-lg transition-colors">
@@ -962,11 +958,21 @@
               </div>
             </div>
             <div id="host-active-controls" class="hidden flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-paan">✓ Host Delete Mode Active</span>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold text-paan">✓ Host Mode</span>
+                <label class="inline-flex items-center gap-1.5 text-xs text-stone-700 cursor-pointer select-none">
+                  <input id="select-all-wishes-cb" type="checkbox" class="rounded accent-sindoor w-3.5 h-3.5 cursor-pointer" />
+                  <span>Select All</span>
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="delete-selected-wishes-btn" type="button" disabled
+                        class="text-xs font-semibold bg-sindoor disabled:opacity-40 disabled:cursor-not-allowed hover:bg-sindoor-deep text-ivory px-3 py-1 rounded-lg transition-colors">
+                  Delete Selected (<span id="selected-wishes-count">0</span>)
+                </button>
                 <button id="clear-all-wishes-btn" type="button"
                         class="text-xs font-semibold text-sindoor hover:bg-sindoor hover:text-ivory border border-sindoor/40 px-3 py-1 rounded-lg transition-colors">
-                  Clear All Wishes
+                  Clear All
                 </button>
                 <button id="host-lock-btn" type="button"
                         class="text-xs font-medium text-stone-600 hover:text-stone-900 px-2.5 py-1">
@@ -1036,11 +1042,11 @@
     /**
      * =========================================================================
      * EASY MUSIC CHANGE:
-     * Paste your MP3 file path (e.g., "./sanai.mp3") or direct MP3 link below.
+     * Paste your MP3 file path (e.g., "music/বিয়ের সানাই.mp3") or direct MP3 link.
      * Leave "" (empty) to use the built-in Bengali Biyer Sanai melody!
      * =========================================================================
      */
-    const SANAI_AUDIO_URL = "\music\\বিয়ের সানাই.mp3";
+    const SANAI_AUDIO_URL = "music/বিয়ের সানাই.mp3";
 
     document.addEventListener('DOMContentLoaded', () => {
       /* -------------------------------------------------------------------
@@ -1063,9 +1069,7 @@
       }
 
       /* -------------------------------------------------------------------
-       * 2. Background Music Controller (Custom MP3 + Built-in Sanai Fallback)
-       *    Place your own "sanai.mp3" in the same folder, set SANAI_AUDIO_URL
-       *    above, or change <audio id="bg-sanai-audio" src="..."> in HTML.
+       * 2. Background Music Controller (Auto-Plays on Open + Play/Pause)
        * ------------------------------------------------------------------- */
       const bgAudioEl = document.getElementById('bg-sanai-audio');
       const customAudioEl = document.getElementById('custom-sanai-audio');
@@ -1081,6 +1085,7 @@
       let audioCtx = null;
       let masterGain = null;
       let isPlaying = false;
+      let userManuallyPaused = false;
       let melodyTimer = null;
       let rhythmTimer = null;
       let droneOscillators = [];
@@ -1147,7 +1152,6 @@
 
       function startTanpuraDrone() {
         stopTanpuraDrone();
-        // Rich Tanpura Drone on Pa3 (207.65 Hz) & Sa (277.18 Hz)
         const droneFreqs = [NOTES.Pa3, NOTES.Sa];
         droneFreqs.forEach((freq) => {
           const osc = audioCtx.createOscillator();
@@ -1183,13 +1187,11 @@
         droneOscillators = [];
       }
 
-      // Double-Reed Sanai Tone Generator with Formant Peaks & Vibrato
       function playSanaiNote(freq, duration, slideFrom) {
         if (!isPlaying || !audioCtx) return;
         const now = audioCtx.currentTime;
         const startFreq = slideFrom || freq;
 
-        // Primary double-reed sawtooth + nasal pulse harmonic
         const reed1 = audioCtx.createOscillator();
         const reed2 = audioCtx.createOscillator();
         reed1.type = 'sawtooth';
@@ -1198,13 +1200,11 @@
         reed1.frequency.setValueAtTime(startFreq, now);
         reed2.frequency.setValueAtTime(startFreq * 1.003, now);
 
-        // Classical Meend (smooth pitch glide into target swara)
         if (slideFrom) {
           reed1.frequency.exponentialRampToValueAtTime(freq, now + Math.min(0.16, duration * 0.35));
           reed2.frequency.exponentialRampToValueAtTime(freq * 1.003, now + Math.min(0.16, duration * 0.35));
         }
 
-        // Expressive Vibrato (Gamaka) on sustained notes
         const vibrato = audioCtx.createOscillator();
         const vibratoGain = audioCtx.createGain();
         vibrato.frequency.setValueAtTime(5.6, now);
@@ -1214,7 +1214,6 @@
         vibratoGain.connect(reed1.frequency);
         vibratoGain.connect(reed2.frequency);
 
-        // Sanai Acoustic Bore Formant Filters (characteristic nasal brassy warmth)
         const formant1 = audioCtx.createBiquadFilter();
         formant1.type = 'bandpass';
         formant1.frequency.setValueAtTime(1150, now);
@@ -1263,7 +1262,6 @@
         vibrato.stop(stopTime);
       }
 
-      // Soft Rhythmic Duggi / Tabla Accompaniment (Kaharwa 8-beat wedding groove)
       function playDuggiPulse(isBass) {
         if (!isPlaying || !audioCtx) return;
         const now = audioCtx.currentTime;
@@ -1272,14 +1270,12 @@
 
         osc.type = 'sine';
         if (isBass) {
-          // Resonant Duggi / Bayan thump on Sa3
           osc.frequency.setValueAtTime(145, now);
           osc.frequency.exponentialRampToValueAtTime(69.3, now + 0.18);
           gain.gain.setValueAtTime(0.001, now);
           gain.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
         } else {
-          // Crisp Tabla Na / Tin stroke
           osc.frequency.setValueAtTime(415.3, now);
           osc.frequency.exponentialRampToValueAtTime(277.18, now + 0.09);
           gain.gain.setValueAtTime(0.001, now);
@@ -1303,7 +1299,6 @@
 
       function scheduleDuggiBeat() {
         if (!isPlaying) return;
-        // Kaharwa pattern: Dha (bass) - Ge (soft) - Na (treble) - Tin (treble)
         const pattern = [true, false, false, true, false, false, false, false];
         if (pattern[beatStep % pattern.length]) {
           playDuggiPulse(beatStep % 4 === 0);
@@ -1326,9 +1321,33 @@
         }
       }
 
-      function toggleMusic() {
-        // 1. Try playing your custom MP3 file ("sanai.mp3" or SANAI_AUDIO_URL) first
-        if (!isPlaying && activeAudioEl) {
+      function startBuiltInSanai(showNotification = false) {
+        usingCustomAudioFile = false;
+        initAudioEngine();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (audioCtx.state === 'running') {
+          isPlaying = true;
+          startTanpuraDrone();
+          scheduleNextSanaiNote();
+          scheduleDuggiBeat();
+          setMusicUIState(true);
+          if (showNotification) {
+            showToast('Playing auspicious Bengali Biyer Sanai...');
+          }
+        } else {
+          musicStatusText.textContent = 'Tap anywhere for Sanai';
+        }
+      }
+
+      function startAutoPlayMusic(showNotification = false) {
+        if (isPlaying || userManuallyPaused) return;
+        const targetVol = volumeSlider.value / 100;
+
+        if (activeAudioEl) {
+          activeAudioEl.muted = false;
+          activeAudioEl.volume = targetVol;
           const playPromise = activeAudioEl.play();
           if (playPromise !== undefined) {
             playPromise
@@ -1336,27 +1355,53 @@
                 usingCustomAudioFile = true;
                 isPlaying = true;
                 setMusicUIState(true);
-                showToast('Playing auspicious Bengali Biyer Sanai...');
+                if (showNotification) {
+                  showToast('Playing auspicious Bengali Biyer Sanai...');
+                }
               })
               .catch(() => {
-                // Fallback to built-in Web Audio Sanai if sanai.mp3 is not added yet
-                startBuiltInSanai();
+                // Muted autoplay bootstrap: browsers allow muted autoplay immediately, then unmute
+                activeAudioEl.muted = true;
+                activeAudioEl.play()
+                  .then(() => {
+                    usingCustomAudioFile = true;
+                    isPlaying = true;
+                    setMusicUIState(true);
+                    setTimeout(() => {
+                      activeAudioEl.muted = false;
+                      activeAudioEl.volume = targetVol;
+                    }, 150);
+                  })
+                  .catch(() => {
+                    // Fallback to built-in Web Audio Sanai if MP3 file is not found or blocked
+                    activeAudioEl.muted = false;
+                    initAudioEngine();
+                    if (audioCtx.state === 'running') {
+                      startBuiltInSanai(showNotification);
+                    } else {
+                      audioCtx.resume()
+                        .then(() => startBuiltInSanai(showNotification))
+                        .catch(() => {
+                          musicStatusText.textContent = 'Tap anywhere for Sanai';
+                        });
+                    }
+                  });
               });
             return;
           }
         }
+        startBuiltInSanai(showNotification);
+      }
 
-        if (isPlaying && usingCustomAudioFile && activeAudioEl) {
-          activeAudioEl.pause();
-          isPlaying = false;
-          setMusicUIState(false);
-          return;
-        }
-
-        // 2. Toggle Built-in Web Audio Sanai Fallback
+      function toggleMusic() {
         if (!isPlaying) {
-          startBuiltInSanai();
+          userManuallyPaused = false;
+          startAutoPlayMusic(true);
         } else {
+          userManuallyPaused = true;
+          if (usingCustomAudioFile && activeAudioEl) {
+            activeAudioEl.pause();
+          }
           isPlaying = false;
           clearTimeout(melodyTimer);
           clearTimeout(rhythmTimer);
@@ -1365,25 +1410,40 @@
         }
       }
 
-      function startBuiltInSanai() {
-        usingCustomAudioFile = false;
-        initAudioEngine();
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        isPlaying = true;
-        startTanpuraDrone();
-        scheduleNextSanaiNote();
-        scheduleDuggiBeat();
-        setMusicUIState(true);
-        showToast('Playing auspicious Bengali Biyer Sanai...');
-      }
+      musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMusic();
+      });
 
-      musicToggleBtn.addEventListener('click', toggleMusic);
+      // Attempt immediate autoplay on load and window load
+      startAutoPlayMusic(false);
+      window.addEventListener('load', () => startAutoPlayMusic(false), { once: true });
+
+      // Modern browsers (Chrome/Safari/Edge) block unmuted audio until any user gesture on the page.
+      // Unlock automatically on the very first tap, click, scroll, or key press anywhere.
+      const autoUnlockEvents = ['pointerdown', 'click', 'touchstart', 'keydown', 'scroll'];
+      function handleFirstUserInteraction() {
+        if (!isPlaying && !userManuallyPaused) {
+          startAutoPlayMusic(false);
+        }
+        if (isPlaying && activeAudioEl && activeAudioEl.muted) {
+          activeAudioEl.muted = false;
+          activeAudioEl.volume = volumeSlider.value / 100;
+        }
+        if (isPlaying || userManuallyPaused) {
+          autoUnlockEvents.forEach(evt =>
+            window.removeEventListener(evt, handleFirstUserInteraction)
+          );
+        }
+      }
+      autoUnlockEvents.forEach(evt =>
+        window.addEventListener(evt, handleFirstUserInteraction, { passive: true })
+      );
 
       volumeSlider.addEventListener('input', (e) => {
         const vol = e.target.value / 100;
         if (activeAudioEl) {
+          activeAudioEl.muted = false;
           activeAudioEl.volume = vol;
         }
         if (masterGain && audioCtx) {
@@ -1495,7 +1555,7 @@
       });
 
       /* -------------------------------------------------------------------
-       * 6. Google Sheets Sync & Interactive Blessings Wall
+       * 6. Google Sheets Sync & Interactive Blessings Wall (Selective Delete)
        * ------------------------------------------------------------------- */
       const STORAGE_KEY = 'abhinandan_mouparna_blessings_v2';
       const rsvpForm = document.getElementById('rsvp-form');
@@ -1514,9 +1574,13 @@
       const hostPinInput = document.getElementById('host-pin-input');
       const hostPinUnlockBtn = document.getElementById('host-pin-unlock-btn');
       const hostActiveControls = document.getElementById('host-active-controls');
+      const selectAllWishesCb = document.getElementById('select-all-wishes-cb');
+      const deleteSelectedWishesBtn = document.getElementById('delete-selected-wishes-btn');
+      const selectedWishesCountEl = document.getElementById('selected-wishes-count');
       const clearAllWishesBtn = document.getElementById('clear-all-wishes-btn');
       const hostLockBtn = document.getElementById('host-lock-btn');
       let isHostMode = false;
+      let selectedWishIndices = new Set();
 
       const DEFAULT_BLESSINGS = [
         {
@@ -1571,11 +1635,22 @@
         }
       }
 
+      function updateSelectionToolbar() {
+        if (!selectedWishesCountEl || !deleteSelectedWishesBtn || !selectAllWishesCb) return;
+        const count = selectedWishIndices.size;
+        selectedWishesCountEl.textContent = count;
+        deleteSelectedWishesBtn.disabled = count === 0;
+        selectAllWishesCb.checked = currentBlessings.length > 0 && count === currentBlessings.length;
+        selectAllWishesCb.indeterminate = count > 0 && count < currentBlessings.length;
+      }
+
       function renderBlessings(list) {
         blessingsCountBadge.textContent = `${list.length} Blessing${list.length === 1 ? '' : 's'}`;
         blessingsWall.innerHTML = '';
 
         if (list.length === 0) {
+          selectedWishIndices.clear();
+          updateSelectionToolbar();
           blessingsWall.innerHTML = `
             <div class="ornate-card rounded-2xl p-8 text-center text-stone-500 text-sm">
               No wishes on the wall yet. Be the first to bless Abhinandan &amp; Mouparna!
@@ -1586,12 +1661,21 @@
 
         list.forEach((item, index) => {
           const card = document.createElement('div');
-          card.className = 'ornate-card rounded-2xl p-5 sm:p-6 shadow-sm transition-all';
+          const isChecked = selectedWishIndices.has(index);
+          card.className = `ornate-card rounded-2xl p-5 sm:p-6 shadow-sm transition-all ${
+            isHostMode && isChecked ? 'ring-2 ring-sindoor bg-sindoor-light/40' : ''
+          }`;
 
           const isAttending = item.status === 'Joyfully Attending';
           const badgeClass = isAttending
             ? 'bg-paan-light text-paan border-paan/30'
             : 'bg-turmeric-soft/60 text-turmeric-deep border-turmeric/40';
+
+          const selectCheckboxHtml = isHostMode
+            ? `<input type="checkbox" data-select-idx="${index}" ${isChecked ? 'checked' : ''}
+                      aria-label="Select wish from ${escapeHtml(item.name)}"
+                      class="wish-select-cb w-4 h-4 rounded accent-sindoor cursor-pointer shrink-0 mt-1" />`
+            : '';
 
           const deleteButtonHtml = isHostMode
             ? `<button type="button" data-delete-idx="${index}" title="Delete this wish"
@@ -1602,9 +1686,12 @@
 
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div>
-                <h4 class="font-playfair font-bold text-lg text-sindoor-deep">${escapeHtml(item.name)}</h4>
-                <span class="text-xs text-stone-500">${escapeHtml(item.guests || '')}</span>
+              <div class="flex items-start gap-2.5">
+                ${selectCheckboxHtml}
+                <div>
+                  <h4 class="font-playfair font-bold text-lg text-sindoor-deep">${escapeHtml(item.name)}</h4>
+                  <span class="text-xs text-stone-500">${escapeHtml(item.guests || '')}</span>
+                </div>
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-xs font-semibold px-3 py-1 rounded-full border ${badgeClass}">
@@ -1613,7 +1700,7 @@
                 ${deleteButtonHtml}
               </div>
             </div>
-            <p class="font-bengali text-stone-700 text-sm sm:text-base leading-relaxed">
+            <p class="font-bengali text-stone-700 text-sm sm:text-base leading-relaxed ${isHostMode ? 'pl-6' : ''}">
               “${escapeHtml(item.message)}”
             </p>
           `;
@@ -1621,16 +1708,31 @@
         });
 
         if (isHostMode) {
+          blessingsWall.querySelectorAll('.wish-select-cb').forEach((cb) => {
+            cb.addEventListener('change', () => {
+              const idx = Number(cb.getAttribute('data-select-idx'));
+              if (cb.checked) {
+                selectedWishIndices.add(idx);
+              } else {
+                selectedWishIndices.delete(idx);
+              }
+              renderBlessings(currentBlessings);
+            });
+          });
+
           blessingsWall.querySelectorAll('.delete-wish-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               const idx = Number(btn.getAttribute('data-delete-idx'));
               const removed = currentBlessings.splice(idx, 1)[0];
+              selectedWishIndices.clear();
               saveBlessings(currentBlessings);
               renderBlessings(currentBlessings);
               showToast(`Removed wish from ${removed ? removed.name : 'guest'}.`);
             });
           });
         }
+
+        updateSelectionToolbar();
       }
 
       let currentBlessings = loadBlessings();
@@ -1647,6 +1749,7 @@
       function unlockHostMode() {
         if (hostPinInput.value.trim() === HOST_MODERATION_PIN) {
           isHostMode = true;
+          selectedWishIndices.clear();
           hostPinInput.value = '';
           hostPinPrompt.classList.add('hidden');
           hostActiveControls.classList.remove('hidden');
@@ -1665,8 +1768,27 @@
         }
       });
 
+      selectAllWishesCb.addEventListener('change', () => {
+        selectedWishIndices.clear();
+        if (selectAllWishesCb.checked) {
+          currentBlessings.forEach((_, idx) => selectedWishIndices.add(idx));
+        }
+        renderBlessings(currentBlessings);
+      });
+
+      deleteSelectedWishesBtn.addEventListener('click', () => {
+        if (selectedWishIndices.size === 0) return;
+        const deletedCount = selectedWishIndices.size;
+        currentBlessings = currentBlessings.filter((_, idx) => !selectedWishIndices.has(idx));
+        selectedWishIndices.clear();
+        saveBlessings(currentBlessings);
+        renderBlessings(currentBlessings);
+        showToast(`Deleted ${deletedCount} selected wish${deletedCount === 1 ? '' : 'es'}.`);
+      });
+
       clearAllWishesBtn.addEventListener('click', () => {
         currentBlessings = [];
+        selectedWishIndices.clear();
         saveBlessings(currentBlessings);
         renderBlessings(currentBlessings);
         showToast('All wishes cleared from the wall.');
@@ -1674,6 +1796,7 @@
 
       hostLockBtn.addEventListener('click', () => {
         isHostMode = false;
+        selectedWishIndices.clear();
         hostActiveControls.classList.add('hidden');
         hostPinPrompt.classList.remove('hidden');
         hostPinPanel.classList.add('hidden');
