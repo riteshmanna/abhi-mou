@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভ বিবাহ | Abhinandan &amp; Mouparna — 11th February, 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Expressive Bengali Calligraphy & Refined Serif/Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Galada&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration for Custom Colors & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sindoor: {
+              DEFAULT: '#9E1414',
+              deep: '#6E0A0A',
+              bright: '#C41E1E',
+              light: '#FDF2F2'
+            },
+            ivory: {
+              DEFAULT: '#FDF8F2',
+              warm: '#F7EFE2',
+              card: '#FFFDF9'
+            },
+            turmeric: {
+              DEFAULT: '#D4AF37',
+              marigold: '#E69D00',
+              soft: '#F4E4B8',
+              deep: '#9A7818'
+            },
+            paan: {
+              DEFAULT: '#2D5A27',
+              light: '#EDF4EC'
+            }
+          },
+          fontFamily: {
+            playfair: ['"Playfair Display"', 'serif'],
+            cormorant: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            bengali: ['"Noto Serif Bengali"', 'serif'],
+            galada: ['"Galada"', 'cursive']
+          },
+          boxShadow: {
+            'royal': '0 20px 50px -12px rgba(110, 10, 10, 0.14)',
+            'gold': '0 10px 30px -5px rgba(212, 175, 55, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Bengali Cultural Aesthetics & Animations */
+    body {
+      background-color: #FDF8F2;
+      color: #2B1810;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Alpona background texture */
+    .bg-alpona-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(158, 20, 20, 0.06) 1px, #FDF8F2 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Traditional Laal Paar (Red & Gold Saree Border) */
+    .laal-paar-border {
+      height: 14px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #9E1414 0px,
+          #9E1414 16px,
+          #D4AF37 16px,
+          #D4AF37 20px,
+          #FFFDF9 20px,
+          #FFFDF9 24px,
+          #D4AF37 24px,
+          #D4AF37 28px
+        );
+      border-top: 2px solid #D4AF37;
+      border-bottom: 2px solid #6E0A0A;
+    }
+
+    /* Golden Scroll Progress Bar at Top */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #9E1414, #D4AF37, #E69D00, #9E1414);
+      z-index: 60;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+    }
+
+    /* Slow Mandala Rotation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 60s linear infinite;
+    }
+    .animate-spin-slower {
+      animation: spinSlow 90s linear infinite reverse;
+    }
+
+    /* Gentle Floating Animation */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    /* Royal Shimmer Text Effect for শুভ বিবাহ */
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .text-gold-shimmer {
+      background: linear-gradient(90deg, #D4AF37 0%, #FFF4CC 35%, #E69D00 50%, #FFF4CC 65%, #D4AF37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 4.2s linear infinite;
+    }
+
+    /* Pulsing Golden Glow Ring for Open Invitation Button */
+    @keyframes pulseGoldRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65), 0 10px 25px -5px rgba(0, 0, 0, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0), 0 14px 30px -5px rgba(0, 0, 0, 0.55); }
+    }
+    .btn-gold-pulse {
+      animation: pulseGoldRing 2.6s ease-in-out infinite;
+    }
+
+    /* Double Sliding Royal Curtain Doors */
+    .curtain-panel {
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+    #welcome-curtain.is-opening .curtain-left {
+      transform: translateX(-100%);
+    }
+    #welcome-curtain.is-opening .curtain-right {
+      transform: translateX(100%);
+    }
+    #welcome-curtain.is-opening .curtain-centerpiece {
+      opacity: 0;
+      transform: scale(0.9) translateY(-10px);
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+    #welcome-curtain.is-opening .curtain-toran {
+      transform: translateY(-110%);
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    /* Velvet Fabric Pattern for Opening Doors */
+    .curtain-fabric {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(110, 10, 10, 0.96) 0px,
+          rgba(138, 16, 16, 0.96) 28px,
+          rgba(92, 6, 6, 0.98) 56px
+        ),
+        radial-gradient(circle at 50% 40%, #9E1414, #4D0505);
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF8F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C49A3B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E1414;
+    }
+
+    /* Ornamental Frame Card with Golden Hover Shimmer */
+    .ornate-card {
+      position: relative;
+      background: #FFFDF9;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      overflow: hidden;
+    }
+    .ornate-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(158, 20, 20, 0.25);
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ornate-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.14), transparent);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      transition: left 0.85s ease;
+      z-index: 2;
+    }
+    .ornate-card:hover::after {
+      left: 140%;
+    }
+
+    /* Animated Soundwave Visualizer Bars for Wedding Music Player */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 1.1s ease-in-out infinite;
+    }
+    .eq-bar.paused {
+      animation-play-state: paused;
+      transform: scaleY(0.3);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-alpona-pattern selection:bg-sindoor selection:text-ivory">
+
+  <!-- Golden Scroll Progress Bar -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Marigold Petals Canvas (Lightweight & Pointer-Events None) -->
+  <canvas id="marigold-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-notification" role="status" aria-live="polite"
+       class="fixed top-20 right-4 sm:right-6 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+    <div class="bg-sindoor-deep text-ivory border border-turmeric px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <span class="text-turmeric text-xl">✦</span>
+      <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CREATIVE ROYAL OPENING CURTAIN (DOUBLE SLIDING DOORS + TORAN + SEAL)  -->
+  <!-- ===================================================================== -->
+  <div id="welcome-curtain"
+       class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+
+    <!-- Left Royal Crimson Velvet Door -->
+    <div class="curtain-panel curtain-left curtain-fabric fixed inset-y-0 left-0 w-1/2 border-r-4 border-turmeric shadow-2xl flex items-center justify-end pointer-events-none">
+      <div class="absolute inset-4 border border-turmeric/30 rounded-xl pointer-events-none"></div>
+      <!-- Left Gold Inner Filigree Corner -->
+      <svg class="absolute top-6 left-6 w-12 h-12 text-turmeric/60" viewBox="0 0 48 48" fill="none">
+        <path d="M4 44 V10 Q4 4 10 4 H44" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 36 V14 Q12 12 14 12 H36" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="absolute bottom-6 left-6 w-12 h-12 text-turmeric/60 -rotate-90" viewBox="0 0 48 48" fill="none">
+        <path d="M4 44 V10 Q4 4 10 4 H44" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 36 V14 Q12 12 14 12 H36" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+      </svg>
+      <!-- Subtle vertical gold trim -->
+      <div class="h-full w-2 bg-gradient-to-r from-transparent via-turmeric/40 to-turmeric/80 mr-1.5"></div>
+    </div>
+
+    <!-- Right Royal Crimson Velvet Door -->
+    <div class="curtain-panel curtain-right curtain-fabric fixed inset-y-0 right-0 w-1/2 border-l-4 border-turmeric shadow-2xl flex items-center justify-start pointer-events-none">
+      <div class="absolute inset-4 border border-turmeric/30 rounded-xl pointer-events-none"></div>
+      <!-- Right Gold Inner Filigree Corner -->
+      <svg class="absolute top-6 right-6 w-12 h-12 text-turmeric/60 rotate-90" viewBox="0 0 48 48" fill="none">
+        <path d="M4 44 V10 Q4 4 10 4 H44" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 36 V14 Q12 12 14 12 H36" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="absolute bottom-6 right-6 w-12 h-12 text-turmeric/60 rotate-180" viewBox="0 0 48 48" fill="none">
+        <path d="M4 44 V10 Q4 4 10 4 H44" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 36 V14 Q12 12 14 12 H36" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+      </svg>
+      <!-- Subtle vertical gold trim -->
+      <div class="h-full w-2 bg-gradient-to-l from-transparent via-turmeric/40 to-turmeric/80 ml-1.5"></div>
+    </div>
+
+    <!-- Hanging Marigold & Mango Leaf Garland (Toran) Across Top -->
+    <div class="curtain-toran fixed top-0 inset-x-0 z-20 pointer-events-none flex justify-center overflow-hidden">
+      <svg class="w-full min-w-[720px] h-16 sm:h-20 drop-shadow-lg" viewBox="0 0 1200 90" fill="none" preserveAspectRatio="xMidYMin slice">
+        <!-- Gold String -->
+        <path d="M0 10 Q150 42 300 10 Q450 42 600 10 Q750 42 900 10 Q1050 42 1200 10" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+        <!-- Mango Leaves & Marigold Clusters -->
+        <g id="toran-pattern">
+          <!-- Cluster 1 -->
+          <path d="M75 20 C68 42, 70 56, 75 62 C80 56, 82 42, 75 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="75" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="75" cy="24" r="5" fill="#F4B41A"/>
+          <path d="M150 28 C142 54, 144 72, 150 78 C156 72, 158 54, 150 28 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1"/>
+          <circle cx="150" cy="30" r="11" fill="#D4AF37"/>
+          <circle cx="150" cy="30" r="6" fill="#C41E1E"/>
+          <path d="M225 20 C218 42, 220 56, 225 62 C230 56, 232 42, 225 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="225" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="225" cy="24" r="5" fill="#F4B41A"/>
+          <!-- Cluster 2 -->
+          <path d="M375 20 C368 42, 370 56, 375 62 C380 56, 382 42, 375 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="375" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="375" cy="24" r="5" fill="#F4B41A"/>
+          <path d="M450 28 C442 54, 444 72, 450 78 C456 72, 458 54, 450 28 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1"/>
+          <circle cx="450" cy="30" r="11" fill="#D4AF37"/>
+          <circle cx="450" cy="30" r="6" fill="#C41E1E"/>
+          <path d="M525 20 C518 42, 520 56, 525 62 C530 56, 532 42, 525 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="525" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="525" cy="24" r="5" fill="#F4B41A"/>
+          <!-- Center Bell/Kalash Drop -->
+          <circle cx="600" cy="14" r="10" fill="#9E1414" stroke="#D4AF37" stroke-width="2"/>
+          <line x1="600" y1="24" x2="600" y2="54" stroke="#D4AF37" stroke-width="2"/>
+          <circle cx="600" cy="56" r="5" fill="#E69D00"/>
+          <!-- Cluster 3 -->
+          <path d="M675 20 C668 42, 670 56, 675 62 C680 56, 682 42, 675 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="675" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="675" cy="24" r="5" fill="#F4B41A"/>
+          <path d="M750 28 C742 54, 744 72, 750 78 C756 72, 758 54, 750 28 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1"/>
+          <circle cx="750" cy="30" r="11" fill="#D4AF37"/>
+          <circle cx="750" cy="30" r="6" fill="#C41E1E"/>
+          <path d="M825 20 C818 42, 820 56, 825 62 C830 56, 832 42, 825 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="825" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="825" cy="24" r="5" fill="#F4B41A"/>
+          <!-- Cluster 4 -->
+          <path d="M975 20 C968 42, 970 56, 975 62 C980 56, 982 42, 975 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="975" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="975" cy="24" r="5" fill="#F4B41A"/>
+          <path d="M1050 28 C1042 54, 1044 72, 1050 78 C1056 72, 1058 54, 1050 28 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1"/>
+          <circle cx="1050" cy="30" r="11" fill="#D4AF37"/>
+          <circle cx="1050" cy="30" r="6" fill="#C41E1E"/>
+          <path d="M1125 20 C1118 42, 1120 56, 1125 62 C1130 56, 1132 42, 1125 20 Z" fill="#2D5A27" stroke="#1E3F1A" stroke-width="1"/>
+          <circle cx="1125" cy="24" r="9" fill="#E69D00"/>
+          <circle cx="1125" cy="24" r="5" fill="#F4B41A"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Central Royal Medallion & Rotating Golden Alpona Mandala -->
+    <div class="curtain-centerpiece relative z-30 flex flex-col items-center justify-center p-4 max-w-md w-full">
+      <!-- Rotating Golden Alpona Mandala Behind Card -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <svg class="w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] animate-spin-slow text-turmeric/35" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <circle cx="200" cy="200" r="170" stroke="currentColor" stroke-width="2"/>
+          <circle cx="200" cy="200" r="142" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+          <g stroke="currentColor" stroke-width="1.8">
+            <path d="M200 12 C220 58, 220 92, 200 112 C180 92, 180 58, 200 12 Z"/>
+            <path d="M200 388 C220 342, 220 308, 200 288 C180 308, 180 342, 200 388 Z"/>
+            <path d="M12 200 C58 180, 92 180, 112 200 C92 220, 58 220, 12 200 Z"/>
+            <path d="M388 200 C342 180, 308 180, 288 200 C308 220, 342 220, 388 200 Z"/>
+            <path d="M68 68 C108 88, 128 108, 136 136 C108 128, 88 108, 68 68 Z"/>
+            <path d="M332 332 C292 312, 272 292, 264 264 C292 272, 312 292, 332 332 Z"/>
+            <path d="M332 68 C312 108, 292 128, 264 136 C272 108, 292 88, 332 68 Z"/>
+            <path d="M68 332 C88 292, 108 272, 136 264 C128 292, 108 312, 68 332 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Inner Medallion Card -->
+      <div class="relative w-full bg-gradient-to-b from-sindoor-deep/95 via-[#580707]/95 to-sindoor-deep/95 backdrop-blur-md border-2 border-turmeric rounded-[2.2rem] p-7 sm:p-9 text-center shadow-[0_25px_70px_rgba(0,0,0,0.6)]">
+        <div class="absolute inset-2 border border-turmeric/40 rounded-[1.8rem] pointer-events-none"></div>
+
+        <!-- Auspicious Invocation -->
+        <p class="font-bengali text-turmeric-soft font-medium text-sm sm:text-base tracking-wide">
+          ॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥
+        </p>
+
+        <!-- Small Lotus Wax Crest -->
+        <div class="my-3 flex justify-center">
+          <div class="w-12 h-12 rounded-full bg-sindoor border-2 border-turmeric flex items-center justify-center shadow-lg">
+            <span class="font-playfair font-bold text-sm text-ivory tracking-tighter">A<span class="text-turmeric mx-0.5">♥</span>M</span>
+          </div>
+        </div>
+
+        <!-- Shimmering Gold শুভ বিবাহ -->
+        <h2 class="font-galada text-4xl sm:text-5xl text-gold-shimmer drop-shadow-md py-1">
+          শুভ বিবাহ
+        </h2>
+
+        <!-- Names -->
+        <p class="font-playfair font-bold text-2xl sm:text-3xl text-ivory mt-2 tracking-tight">
+          Abhinandan <span class="text-turmeric italic font-cormorant font-normal">&amp;</span> Mouparna
+        </p>
+        <p class="font-bengali text-base sm:text-lg text-turmeric-soft font-medium mt-1">
+          অভিনন্দন ও মৌপর্ণা
+        </p>
+
+        <!-- Divider -->
+        <div class="flex items-center justify-center gap-2.5 my-4">
+          <span class="h-[1px] w-10 bg-turmeric/60"></span>
+          <span class="text-turmeric text-xs">✦</span>
+          <span class="h-[1px] w-10 bg-turmeric/60"></span>
+        </div>
+
+        <p style="font-family: 'Times New Roman', Times, serif;" class="text-xs uppercase tracking-[0.2em] text-ivory/85 mb-6">
+          11th February, 2027 • Palbari, Midnapore
+        </p>
+
+        <!-- Ornate Wax-Seal Style Open Button with Pulsing Golden Glow -->
+        <button id="enter-invitation-btn" type="button"
+                class="btn-gold-pulse relative w-full bg-gradient-to-r from-turmeric via-[#F0D06B] to-turmeric hover:brightness-110 text-sindoor-deep font-bold py-3.5 px-6 rounded-full border-2 border-ivory/80 transition-all hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-2.5">
+          <span class="text-sindoor text-base">♫</span>
+          <span class="tracking-wide uppercase text-xs sm:text-sm">Open Invitation</span>
+          <span class="text-sindoor text-base">✦</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Custom MP3 Audio Element (Controlled via SANAI_AUDIO_URL in JS below) -->
+  <audio id="custom-sanai-audio" autoplay playsinline loop preload="auto"></audio>
+
+  <!-- Floating Bengali Wedding Music Controller Pill (Bottom-Right) -->
+  <div id="music-player-pill"
+       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-sindoor-deep/95 backdrop-blur-md text-ivory border-2 border-turmeric rounded-full px-3 py-2 shadow-2xl flex items-center gap-2.5 transition-all hover:border-turmeric-marigold">
+    <!-- =================================================================== -->
+    <!-- CHANGE YOUR BACKGROUND MUSIC FILE HERE (e.g. src="sanai.mp3")       -->
+    <!-- =================================================================== -->
+    <audio id="bg-sanai-audio" src="music/বিয়ের সানাই.mp3" autoplay playsinline loop preload="auto"></audio>
+
+    <!-- Play / Pause Button -->
+    <button id="music-toggle-btn" type="button" aria-label="Play or Pause Bengali Wedding Melody"
+            class="w-9 h-9 rounded-full bg-sindoor hover:bg-sindoor-bright border border-turmeric flex items-center justify-center text-turmeric shadow-md transition-transform active:scale-90 shrink-0">
+      <!-- Play Icon -->
+      <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <!-- Pause Icon -->
+      <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+
+    <!-- Music Symbol & Equalizer Bars -->
+    <div class="pr-1 flex items-center gap-2">
+      <svg class="w-4 h-4 text-turmeric shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-label="Music">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+      <div class="flex items-end gap-[2px] h-3" aria-hidden="true">
+        <span class="eq-bar paused w-[2.5px] h-full bg-turmeric rounded-full" style="animation-delay: 0s;"></span>
+        <span class="eq-bar paused w-[2.5px] h-full bg-turmeric-marigold rounded-full" style="animation-delay: 0.25s;"></span>
+        <span class="eq-bar paused w-[2.5px] h-full bg-turmeric rounded-full" style="animation-delay: 0.5s;"></span>
+        <span class="eq-bar paused w-[2.5px] h-full bg-turmeric-marigold rounded-full" style="animation-delay: 0.15s;"></span>
+      </div>
+      <input id="music-volume" type="range" min="0" max="100" value="65" aria-label="Music Volume"
+             class="hidden sm:block w-14 h-1 bg-ivory/25 rounded-lg appearance-none cursor-pointer accent-turmeric ml-1" />
+    </div>
+  </div>
+
+  <!-- Top Traditional Laal Paar Saree Border -->
+  <div class="laal-paar-border"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-turmeric/30 shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Monogram Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-sindoor text-ivory flex items-center justify-center border border-turmeric shadow-sm group-hover:scale-105 transition-transform">
+          <span class="font-playfair font-bold text-sm tracking-tighter">A<span class="text-turmeric mx-0.5">♥</span>M</span>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-galada text-sindoor text-lg leading-none">শুভ বিবাহ</span>
+          <span class="block text-[11px] uppercase tracking-widest text-stone-600 font-medium">11 • 02 • 2027</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+        <a href="#invitation" class="hover:text-sindoor transition-colors py-1">Invitation</a>
+        <a href="#couple" class="hover:text-sindoor transition-colors py-1">The Couple</a>
+        <a href="#ceremonies" class="hover:text-sindoor transition-colors py-1">অনুষ্ঠান সূচী (Events)</a>
+        <a href="#venue" class="hover:text-sindoor transition-colors py-1">Venue</a>
+      </div>
+
+      <!-- Mobile & Desktop Quick Action -->
+      <div class="flex items-center gap-2">
+        <a href="#venue"
+           class="bg-sindoor hover:bg-sindoor-deep text-ivory text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-turmeric/60 shadow-sm transition-all active:scale-95">
+          View Venue
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                class="md:hidden p-2 rounded-xl text-sindoor hover:bg-sindoor-light transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory-card border-b border-turmeric/30 px-6 py-4 space-y-3 text-sm font-medium text-stone-800">
+      <a href="#invitation" class="block py-1.5 hover:text-sindoor">Sacred Invitation</a>
+      <a href="#couple" class="block py-1.5 hover:text-sindoor">Abhinandan &amp; Mouparna</a>
+      <a href="#ceremonies" class="block py-1.5 hover:text-sindoor">অনুষ্ঠান সূচী (Ceremonies)</a>
+      <a href="#venue" class="block py-1.5 text-sindoor font-semibold">Venue (Celebration Corner, Palbari)</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. FESTIVE HERO SECTION                                               -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 px-4">
+    <!-- Giant Rotating Alpona Mandala Watermark Behind Hero -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07]">
+      <svg class="w-[620px] h-[620px] sm:w-[820px] sm:h-[820px] animate-spin-slow text-sindoor" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+        <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="3"/>
+        <circle cx="200" cy="200" r="130" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <circle cx="200" cy="200" r="95" stroke="currentColor" stroke-width="2"/>
+        <!-- 16 Lotus Petals -->
+        <g stroke="currentColor" stroke-width="2">
+          <path d="M200 10 C218 55, 218 85, 200 105 C182 85, 182 55, 200 10 Z"/>
+          <path d="M200 390 C218 345, 218 315, 200 295 C182 315, 182 345, 200 390 Z"/>
+          <path d="M10 200 C55 182, 85 182, 105 200 C85 218, 55 218, 10 200 Z"/>
+          <path d="M390 200 C345 182, 315 182, 295 200 C315 218, 345 218, 390 200 Z"/>
+          <path d="M65 65 C105 85, 125 105, 133 133 C105 125, 85 105, 65 65 Z"/>
+          <path d="M335 335 C295 315, 275 295, 267 267 C295 275, 315 295, 335 335 Z"/>
+          <path d="M335 65 C315 105, 295 125, 267 133 C275 105, 295 85, 335 65 Z"/>
+          <path d="M65 335 C85 295, 105 275, 133 267 C125 295, 105 315, 65 335 Z"/>
+        </g>
+        <!-- Inner Star -->
+        <polygon points="200,115 222,178 285,200 222,222 200,285 178,222 115,200 178,178" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <!-- Auspicious Sanskrit/Bengali Invocation -->
+      <div class="inline-flex flex-col items-center mb-5">
+        <span class="font-bengali text-sindoor font-semibold text-base sm:text-lg tracking-wide">
+          ॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥
+        </span>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="h-[1px] w-10 bg-turmeric"></span>
+          <span class="text-turmeric-deep text-xs uppercase tracking-[0.25em] font-semibold">Prajapataye Namah</span>
+          <span class="h-[1px] w-10 bg-turmeric"></span>
+        </div>
+      </div>
+
+      <!-- Custom Illustrated Bengali Wedding Crest: Topor, Mukut, Shankha, Paan Leaves & Swastika -->
+      <div class="my-4 flex justify-center animate-float">
+        <svg class="w-64 sm:w-80 h-auto drop-shadow-md" viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Traditional Bengali Topor, Mukut and Shankha Crest">
+          <!-- Decorative Gold Arch -->
+          <path d="M35 135 C35 55, 325 55, 325 135" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M52 135 C52 70, 308 70, 308 135" stroke="#9E1414" stroke-width="1"/>
+
+          <!-- Left Paan Leaf (Betel Leaf) -->
+          <g transform="translate(46, 82) rotate(-18)">
+            <path d="M22 0 C38 14, 42 36, 22 50 C2 36, 6 14, 22 0 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1.2"/>
+            <path d="M22 4 L22 48 M22 18 L12 12 M22 28 L32 21 M22 36 L13 30" stroke="#A3C99C" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <!-- Right Paan Leaf (Betel Leaf) -->
+          <g transform="translate(274, 72) rotate(18)">
+            <path d="M22 0 C38 14, 42 36, 22 50 C2 36, 6 14, 22 0 Z" fill="#2D5A27" stroke="#D4AF37" stroke-width="1.2"/>
+            <path d="M22 4 L22 48 M22 18 L12 12 M22 28 L32 21 M22 36 L13 30" stroke="#A3C99C" stroke-width="1" stroke-linecap="round"/>
+          </g>
+
+          <!-- Groom's Traditional Bengali Topor (Conical Shola Crown) -->
+          <g transform="translate(105, 18)">
+            <!-- Topor Spire -->
+            <path d="M38 4 L34 26 L42 26 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.3"/>
+            <circle cx="38" cy="4" r="3" fill="#9E1414"/>
+            <!-- Main Conical Body -->
+            <path d="M34 26 L16 86 L60 86 L42 26 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+            <!-- Red & Gold Decorative Bands -->
+            <path d="M28 45 L48 45" stroke="#9E1414" stroke-width="2.5"/>
+            <path d="M23 63 L53 63" stroke="#D4AF37" stroke-width="2"/>
+            <path d="M19 78 L57 78" stroke="#9E1414" stroke-width="3"/>
+            <!-- Base Crown Scallops -->
+            <path d="M12 86 Q25 76 38 86 Q51 76 64 86 L64 95 L12 95 Z" fill="#FFFDF9" stroke="#9E1414" stroke-width="1.4"/>
+            <circle cx="25" cy="88" r="2" fill="#D4AF37"/>
+            <circle cx="38" cy="88" r="2.5" fill="#9E1414"/>
+            <circle cx="51" cy="88" r="2" fill="#D4AF37"/>
+            <!-- Kalka/Tassel Droplets -->
+            <line x1="14" y1="95" x2="14" y2="106" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="14" cy="108" r="2" fill="#9E1414"/>
+            <line x1="62" y1="95" x2="62" y2="106" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="62" cy="108" r="2" fill="#9E1414"/>
+          </g>
+
+          <!-- Center Sacred Lotus & Auspicious Swastika Emblem -->
+          <g transform="translate(180, 92)">
+            <circle cx="0" cy="0" r="21" fill="#9E1414" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="0" cy="0" r="16" fill="none" stroke="#FFFDF9" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <!-- Auspicious Hindu Swastika -->
+            <path d="M0 -9 V9 M-9 0 H9 M0 -9 H7 M7 0 V7 M0 9 H-7 M-7 0 V-7" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="-4" cy="-4" r="1.2" fill="#FFFDF9"/>
+            <circle cx="4" cy="-4" r="1.2" fill="#FFFDF9"/>
+            <circle cx="-4" cy="4" r="1.2" fill="#FFFDF9"/>
+            <circle cx="4" cy="4" r="1.2" fill="#FFFDF9"/>
+          </g>
+
+          <!-- Bride's Traditional Bengali Mukut (Ornate Tiara Crown) -->
+          <g transform="translate(182, 34)">
+            <!-- Central Peak -->
+            <path d="M36 8 C42 24, 52 38, 66 54 L6 54 C20 38, 30 24, 36 8 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
+            <!-- Inner Crimson Filigree -->
+            <path d="M36 18 C40 30, 46 40, 54 50 L18 50 C26 40, 32 30, 36 18 Z" fill="#FDF2F2" stroke="#9E1414" stroke-width="1.2"/>
+            <!-- Floral Jewels -->
+            <circle cx="36" cy="8" r="3" fill="#9E1414"/>
+            <circle cx="36" cy="34" r="3.5" fill="#D4AF37"/>
+            <circle cx="24" cy="44" r="2" fill="#9E1414"/>
+            <circle cx="48" cy="44" r="2" fill="#9E1414"/>
+            <!-- Crown Band -->
+            <rect x="6" y="54" width="60" height="9" rx="3" fill="#9E1414" stroke="#D4AF37" stroke-width="1.2"/>
+            <!-- Hanging Pearls -->
+            <circle cx="14" cy="67" r="1.8" fill="#D4AF37"/>
+            <circle cx="25" cy="68" r="1.8" fill="#FFFDF9" stroke="#D4AF37" stroke-width="0.8"/>
+            <circle cx="36" cy="69" r="2" fill="#D4AF37"/>
+            <circle cx="47" cy="68" r="1.8" fill="#FFFDF9" stroke="#D4AF37" stroke-width="0.8"/>
+            <circle cx="58" cy="67" r="1.8" fill="#D4AF37"/>
+          </g>
+
+          <!-- Bottom Shankha (Sacred Conch Shell) -->
+          <g transform="translate(154, 122)">
+            <path d="M8 14 C14 4, 36 2, 46 12 C48 15, 44 21, 36 22 C24 24, 12 20, 8 14 Z" fill="#FFFDF9" stroke="#9E1414" stroke-width="1.4"/>
+            <path d="M18 7 C22 11, 22 17, 18 20 M27 6 C31 11, 31 17, 27 21 M36 8 C39 12, 39 16, 36 19" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bengali Calligraphy Header: শুভ বিবাহ -->
+      <h2 class="font-galada text-4xl sm:text-5xl md:text-6xl text-sindoor drop-shadow-sm mb-2">
+        শুভ বিবাহ
+      </h2>
+      <p class="font-cormorant italic text-lg sm:text-xl text-stone-700 mb-6">
+        Together with their beloved families, we joyfully invite you to the auspicious wedding of
+      </p>
+
+      <!-- Couple Grand Names (English Serif + Bengali Script) -->
+      <div class="my-6 px-2">
+        <h1 class="font-playfair font-bold text-4xl sm:text-6xl md:text-7xl text-sindoor-deep tracking-tight leading-tight">
+          Abhinandan
+          <span class="block sm:inline font-cormorant italic font-normal text-turmeric-deep text-3xl sm:text-5xl mx-2 my-1 sm:my-0">&amp;</span>
+          Mouparna
+        </h1>
+        <p class="font-bengali font-semibold text-2xl sm:text-3xl text-sindoor mt-3 tracking-wide">
+          অভিনন্দন ও মৌপর্ণা
+        </p>
+      </div>
+
+      <!-- Ornamental Alpona Divider -->
+      <div class="flex items-center justify-center gap-3 my-7">
+        <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-turmeric"></div>
+        <svg class="w-7 h-7 text-sindoor" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/>
+          <circle cx="16" cy="16" r="3" fill="#D4AF37"/>
+        </svg>
+        <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-turmeric"></div>
+      </div>
+
+      <!-- Date & Location Pill Badges -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-9">
+        <div class="inline-flex items-center gap-2.5 bg-ivory-card border border-turmeric/70 px-5 py-2.5 rounded-full shadow-sm">
+          <svg class="w-5 h-5 text-sindoor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span style="font-family: 'Times New Roman', Times, serif;" class="font-semibold text-stone-900 text-sm sm:text-base">
+            Thursday, 11th February, 2027
+          </span>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 bg-ivory-card border border-turmeric/70 px-5 py-2.5 rounded-full shadow-sm">
+          <svg class="w-5 h-5 text-sindoor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="font-playfair font-semibold text-stone-900 text-sm sm:text-base">
+            Celebration Corner, Palbari, Midnapore
+          </span>
+        </div>
+      </div>
+
+      <!-- Hero CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="save-date-btn" type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sindoor hover:bg-sindoor-deep text-ivory font-medium px-7 py-3.5 rounded-full border-2 border-turmeric shadow-royal transition-all hover:-translate-y-0.5 active:scale-95">
+          <svg class="w-5 h-5 text-turmeric" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Save the Date (.ics)</span>
+        </button>
+
+        <a href="#ceremonies"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-ivory-card hover:bg-turmeric-soft/40 text-sindoor-deep font-semibold px-7 py-3.5 rounded-full border-2 border-sindoor/40 shadow-sm transition-all hover:-translate-y-0.5 active:scale-95">
+          <span>View Ceremony Schedule</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. LIVE COUNTDOWN TIMER                                               -->
+  <!-- ===================================================================== -->
+  <section class="py-10 px-4 reveal-section">
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-sindoor-deep via-sindoor to-sindoor-deep text-ivory rounded-3xl p-6 sm:p-10 border-2 border-turmeric shadow-royal relative overflow-hidden">
+      <!-- Subtle Corner Alpona Accents -->
+      <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full border border-turmeric/25 pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full border border-turmeric/25 pointer-events-none"></div>
+      <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-turmeric/60 rounded-tl-lg pointer-events-none"></div>
+      <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-turmeric/60 rounded-tr-lg pointer-events-none"></div>
+      <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-turmeric/60 rounded-bl-lg pointer-events-none"></div>
+      <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-turmeric/60 rounded-br-lg pointer-events-none"></div>
+
+      <div class="text-center mb-6">
+        <p class="font-bengali text-turmeric text-base sm:text-lg">শুভ লগ্ন আগত প্রায়</p>
+        <h3 class="font-playfair text-2xl sm:text-3xl font-semibold tracking-wide mt-0.5">
+          Counting Down to the Sacred Union
+        </h3>
+      </div>
+
+      <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-days" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Days</span>
+        </div>
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-hours" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Hours</span>
+        </div>
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-minutes" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Minutes</span>
+        </div>
+        <div class="bg-black/20 backdrop-blur-sm border border-turmeric/40 rounded-2xl p-4 text-center">
+          <span id="cd-seconds" class="block font-playfair font-bold text-3xl sm:text-5xl text-turmeric">00</span>
+          <span class="block text-xs uppercase tracking-widest text-ivory/80 mt-1">Seconds</span>
+        </div>
+      </div>
+
+      <p id="countdown-status" style="font-family: 'Times New Roman', Times, serif;" class="text-center text-xs sm:text-sm text-turmeric-soft mt-5 italic text-base">
+        11th February, 2027 • 7:00 PM IST • Celebration Corner, Palbari, Midnapore
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SACRED INVITATION & COUPLE PROFILES                                -->
+  <!-- ===================================================================== -->
+  <section id="invitation" class="py-14 sm:py-20 px-4 reveal-section">
+    <div class="max-w-4xl mx-auto">
+      <div class="ornate-card rounded-3xl p-7 sm:p-12 shadow-royal text-center">
+        <!-- Delicate Corner Flourishes -->
+        <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-turmeric/70 rounded-tl-lg pointer-events-none"></div>
+        <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-turmeric/70 rounded-tr-lg pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-turmeric/70 rounded-bl-lg pointer-events-none"></div>
+        <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-turmeric/70 rounded-br-lg pointer-events-none"></div>
+
+        <!-- Top Bengali Blessing -->
+        <p class="font-bengali text-sindoor font-semibold text-lg sm:text-xl mb-2">
+          ॥ শুভ পরিণয় আমন্ত্রণ ॥
+        </p>
+        <h2 class="font-playfair font-bold text-3xl sm:text-4xl text-sindoor-deep mb-6">
+          A Sacred Bond of Two Souls
+        </h2>
+
+        <!-- =============================================================== -->
+        <!-- COUPLE PHOTO FRAME                                              -->
+        <!-- =============================================================== -->
+        <div class="my-6 max-w-md mx-auto">
+          <div class="relative p-2 rounded-3xl bg-gradient-to-br from-turmeric via-ivory-card to-sindoor/40 shadow-gold border border-turmeric">
+            <img id="couple-photo"
+                 src="images/ring/ring_3.webp"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x540/FDF2F2/9E1414?text=Abhinandan+%26+Mouparna';"
+                 alt="Abhinandan and Mouparna"
+                 class="w-full h-64 sm:h-72 object-cover rounded-2xl border border-turmeric/60" />
+            <div class="mt-2.5 pb-1">
+              <span class="font-galada text-sindoor text-xl">অভিনন্দন ও মৌপর্ণা</span>
+              <span class="block text-[11px] uppercase tracking-[0.2em] text-stone-600 font-medium">Forever Begins • 11.02.2027</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poetic Bengali Verse (Updated to ২২শে মাঘ, ১৪৩৩ বঙ্গাব্দ) -->
+        <blockquote class="font-bengali text-stone-800 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto bg-ivory-warm/80 border-y border-turmeric/40 py-5 px-4 rounded-2xl mb-6">
+          “যদিদং হৃদয়ং তব, তদিদং হৃদয়ং মম।”<br/>
+          <span class="text-sm sm:text-base text-stone-600 mt-2 block">
+            আগামী বৃহস্পতিবার, ১১ই ফেব্রুয়ারি ২০২৭ (২২শে মাঘ, ১৪৩৩ বঙ্গাব্দ),<br class="hidden sm:inline"/>
+            অভিনন্দন ও মৌপর্ণার শুভ বিবাহের পুণ্য লগ্নে আপনাদের সপরিবার উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।
+          </span>
+        </blockquote>
+
+        <!-- English Invitation Prose -->
+        <p class="font-cormorant text-xl sm:text-2xl text-stone-700 leading-relaxed max-w-2xl mx-auto">
+          With boundless joy and gratitude to the Almighty, we cordially request the pleasure of your gracious presence and heartfelt blessings as
+          <strong class="text-sindoor font-semibold">Abhinandan</strong> and <strong class="text-sindoor font-semibold">Mouparna</strong>
+          embark on their sacred journey of lifelong love, companionship, and togetherness in the timeless traditions of Bengal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Couple Profile Cards -->
+  <section id="couple" class="pb-16 sm:pb-24 px-4 reveal-section">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-turmeric-deep mb-1">
+          Shri Shri Prajapataye Namah • Auspicious Wedding
+        </p>
+        <span class="font-bengali text-sindoor font-medium text-base block">বর ও কনে • পারিবারিক পরিচিতি</span>
+        <h2 class="font-playfair font-bold text-3xl sm:text-4xl text-sindoor-deep mt-0.5">The Groom &amp; The Bride</h2>
+        <div class="flex items-center justify-center gap-2.5 mt-3">
+          <span class="h-[1px] w-12 bg-turmeric/70"></span>
+          <span class="text-sindoor text-xs">✦</span>
+          <span class="h-[1px] w-12 bg-turmeric/70"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <!-- Groom Card: Mr. Abhinandan Biswas -->
+        <div class="ornate-card rounded-3xl p-7 sm:p-9 shadow-gold flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+          <!-- Delicate Corner Flourishes -->
+          <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-turmeric/60 rounded-tl-md pointer-events-none"></div>
+          <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-turmeric/60 rounded-tr-md pointer-events-none"></div>
+          <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-turmeric/60 rounded-bl-md pointer-events-none"></div>
+          <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-turmeric/60 rounded-br-md pointer-events-none"></div>
+
+          <!-- GROOM PHOTO -->
+          <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-b from-turmeric to-sindoor mb-5 shadow-md relative">
+            <img src="images/ring/ring_16.webp"
+                 onerror="this.onerror=null;this.src='https://placehold.co/400x400/F7EFE2/9E1414?text=Abhinandan';"
+                 alt="Mr. Abhinandan Biswas"
+                 class="w-full h-full object-cover rounded-full border-2 border-ivory-card" />
+          </div>
+
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-paan bg-paan-light px-3.5 py-1 rounded-full mb-2">
+            শ্রীমান • The Groom
+          </span>
+          <h3 class="font-playfair font-bold text-2xl sm:text-3xl text-sindoor-deep">Mr. Abhinandan Biswas</h3>
+          <p class="font-bengali text-xl text-sindoor font-semibold mt-0.5 mb-3">অভিনন্দন বিশ্বাস</p>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-5">
+            Warm-hearted, grounded in family values, and stepping into a cherished new chapter of life with joy, devotion, and a promise to cherish every moment together.
+          </p>
+
+          <!-- Extracted Family & Heritage Details -->
+          <div class="w-full mt-auto pt-5 border-t border-turmeric/50 text-center space-y-2.5 bg-ivory-warm/50 rounded-2xl p-4 sm:p-5 border border-turmeric/40">
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sindoor mb-1">
+              Groom’s Family
+            </p>
+            <p class="font-cormorant text-lg sm:text-[19px] text-stone-800 leading-snug">
+              Son of <strong class="font-semibold text-stone-900">Shri Nitish Biswas</strong> and <strong class="font-semibold text-stone-900">Smt. Rina Biswas</strong>
+            </p>
+            <div class="h-[1px] w-16 mx-auto bg-turmeric/60"></div>
+            <div class="font-cormorant text-[17px] sm:text-lg text-stone-700 space-y-1 leading-snug">
+              <p><span class="text-stone-500">Elder Sister:</span> Smt. Olivia Mukherjee</p>
+              <p><span class="text-stone-500">Brother-in-law:</span> Shri Diptarag Mukherjee</p>
+              <p><span class="text-stone-500">Grandfather:</span> Late Pranesh Chandra Biswas</p>
+              <p><span class="text-stone-500">Grandmother:</span> Late Kamala Biswas</p>
+            </div>
+            <div class="pt-2.5 mt-2 border-t border-turmeric/40">
+              <p class="font-cormorant italic font-semibold text-sindoor text-base sm:text-lg">
+                Residence: Deshbandhu Para, Jalpaiguri.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bride Card: Miss. Mouparna Manna -->
+        <div class="ornate-card rounded-3xl p-7 sm:p-9 shadow-gold flex flex-col items-center text-center transition-transform hover:-translate-y-1">
+          <!-- Delicate Corner Flourishes -->
+          <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-turmeric/60 rounded-tl-md pointer-events-none"></div>
+          <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-turmeric/60 rounded-tr-md pointer-events-none"></div>
+          <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-turmeric/60 rounded-bl-md pointer-events-none"></div>
+          <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-turmeric/60 rounded-br-md pointer-events-none"></div>
+
+          <!-- BRIDE PHOTO -->
+          <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-b from-turmeric to-sindoor mb-5 shadow-md relative">
+            <img src="images/ring/ring_17.webp"
+                 onerror="this.onerror=null;this.src='https://placehold.co/400x400/FDF2F2/9E1414?text=Mouparna';"
+                 alt="Miss. Mouparna Manna"
+                 class="w-full h-full object-cover rounded-full border-2 border-ivory-card" />
+          </div>
+
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sindoor bg-sindoor-light px-3.5 py-1 rounded-full mb-2">
+            শ্রীমতী • The Bride
+          </span>
+          <h3 class="font-playfair font-bold text-2xl sm:text-3xl text-sindoor-deep">Miss. Mouparna Manna</h3>
+          <p class="font-bengali text-xl text-sindoor font-semibold mt-0.5 mb-3">মৌপর্ণা মান্না</p>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-5">
+            Graceful, radiant, and full of warmth—embracing the timeless beauty of Bengali traditions as she begins this beautiful lifelong journey hand-in-hand with Abhinandan.
+          </p>
+
+          <!-- Extracted Family & Heritage Details -->
+          <div class="w-full mt-auto pt-5 border-t border-turmeric/50 text-center space-y-2.5 bg-ivory-warm/50 rounded-2xl p-4 sm:p-5 border border-turmeric/40">
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sindoor mb-1">
+              Bride’s Family
+            </p>
+            <p class="font-cormorant text-lg sm:text-[19px] text-stone-800 leading-snug">
+              Daughter of <strong class="font-semibold text-stone-900">Shri Ganesh Chandra Manna</strong> and <strong class="font-semibold text-stone-900">Smt. Rinku Manna</strong>
+            </p>
+            <div class="h-[1px] w-16 mx-auto bg-turmeric/60"></div>
+            <div class="font-cormorant text-[17px] sm:text-lg text-stone-700 space-y-1 leading-snug">
+              <p><span class="text-stone-500">Brother:</span> Ritesh Manna</p>
+              <p><span class="text-stone-500">Paternal Grandfather:</span> Late Prahlad Chandra Manna</p>
+              <p><span class="text-stone-500">Paternal Grandmother:</span> Smt. Renukabala Manna</p>
+              <p><span class="text-stone-500">Maternal Grandfather:</span> Late Harekrishna Pramanik</p>
+              <p><span class="text-stone-500">Maternal Grandmother:</span> Smt. Ashalata Pramanik</p>
+            </div>
+            <div class="pt-2.5 mt-2 border-t border-turmeric/40">
+              <p class="font-cormorant italic font-semibold text-sindoor text-base sm:text-lg">
+                Residence: Ganapatinagar, Palbari, Paschim Medinipur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. TRADITIONAL FOOTER                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-sindoor-deep text-ivory pt-14 pb-20 sm:pb-14 px-4 text-center relative overflow-hidden">
+    <div class="max-w-3xl mx-auto relative z-10">
+      <!-- Monogram Crest -->
+      <div class="w-16 h-16 mx-auto rounded-full bg-sindoor border-2 border-turmeric flex items-center justify-center shadow-lg mb-4">
+        <span class="font-playfair font-bold text-xl text-ivory">A<span class="text-turmeric mx-1">♥</span>M</span>
+      </div>
+
+      <p class="font-galada text-3xl sm:text-4xl text-turmeric mb-2">
+        অভিনন্দন ও মৌপর্ণা
+      </p>
+      <p class="font-playfair text-xl sm:text-2xl tracking-wide text-ivory/95">
+        Abhinandan &amp; Mouparna
+      </p>
+
+      <div class="flex items-center justify-center gap-3 my-5">
+        <span class="h-[1px] w-12 bg-turmeric/50"></span>
+        <span class="text-xs uppercase tracking-[0.2em] text-turmeric-soft">
+          11.02.2027 • Celebration Corner, Palbari, Midnapore
+        </span>
+        <span class="h-[1px] w-12 bg-turmeric/50"></span>
+      </div>
+
+      <p class="font-bengali text-sm text-ivory/80">
+        আপনাদের সাদর উপস্থিতি ও আশীর্বাদ আমাদের একান্ত কাম্য।
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bottom Traditional Laal Paar Saree Border -->
+  <div class="laal-paar-border"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: WEDDING MUSIC, SCROLL PROGRESS, COUNTDOWN & .ICS    -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * EASY MUSIC CHANGE:
+     * Paste your MP3 file path (e.g., "music/বিয়ের সানাই.mp3") or direct MP3 link.
+     * Leave "" (empty) to use the built-in Bengali Biyer Sanai melody!
+     * =========================================================================
+     */
+    const SANAI_AUDIO_URL = "music/বিয়ের সানাই.mp3";
+
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+       * 0. Golden Scroll Progress Bar
+       * ------------------------------------------------------------------- */
+      const progressBar = document.getElementById('scroll-progress-bar');
+      window.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const percent = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+        progressBar.style.width = `${percent}%`;
+      }, { passive: true });
+
+      /* -------------------------------------------------------------------
+       * 1. Toast Notification Helper (Replaces alert)
+       * ------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast-notification');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('-translate-y-24', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+          toastEl.classList.add('-translate-y-24', 'opacity-0');
+        }, 3600);
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. Background Music Controller (Auto-Plays on Open + Play/Pause)
+       * ------------------------------------------------------------------- */
+      const bgAudioEl = document.getElementById('bg-sanai-audio');
+      const customAudioEl = document.getElementById('custom-sanai-audio');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const volumeSlider = document.getElementById('music-volume');
+      const eqBars = document.querySelectorAll('.eq-bar');
+      const welcomeCurtain = document.getElementById('welcome-curtain');
+      const enterInvitationBtn = document.getElementById('enter-invitation-btn');
+
+      let activeAudioEl = null;
+      let usingCustomAudioFile = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let isPlaying = false;
+      let userManuallyPaused = false;
+      let melodyTimer = null;
+      let rhythmTimer = null;
+      let droneOscillators = [];
+
+      if (SANAI_AUDIO_URL && customAudioEl) {
+        customAudioEl.src = SANAI_AUDIO_URL;
+        activeAudioEl = customAudioEl;
+      } else if (bgAudioEl) {
+        activeAudioEl = bgAudioEl;
+      }
+
+      if (activeAudioEl) {
+        activeAudioEl.volume = volumeSlider.value / 100;
+      }
+
+      // Auspicious Bengali Biyer Sanai Scale (Raga Yaman / Bilawal wedding ragas, Sa = C#4 / 277.18 Hz)
+      const NOTES = {
+        Pa3: 207.65,
+        Dha3: 233.08,
+        Ni3: 261.63,
+        Sa:  277.18,
+        Re:  311.13,
+        Ga:  349.23,
+        MaT: 392.00, // Tivra Madhyam
+        Pa:  415.30,
+        Dha: 466.16,
+        Ni:  523.25,
+        Sa5: 554.37,
+        Re5: 622.25,
+        Ga5: 698.46
+      };
+
+      // Traditional Bengali Wedding Sanai Melody Phrases [freq, durationSec, slideFromFreq]
+      const SANAI_PHRASES = [
+        [NOTES.Pa3, 0.55, null], [NOTES.Ni3, 0.65, NOTES.Dha3], [NOTES.Re, 0.85, NOTES.Sa],
+        [NOTES.Ga, 1.15, NOTES.Re], [NOTES.MaT, 0.55, NOTES.Ga], [NOTES.Pa, 1.65, NOTES.MaT],
+        [NOTES.Pa, 0.45, null], [NOTES.Dha, 0.45, NOTES.Pa], [NOTES.Ni, 0.65, NOTES.Dha],
+        [NOTES.Sa5, 1.35, NOTES.Ni], [NOTES.Ni, 0.45, NOTES.Sa5], [NOTES.Dha, 0.55, NOTES.Ni],
+        [NOTES.Pa, 0.95, NOTES.Dha], [NOTES.MaT, 0.50, NOTES.Pa], [NOTES.Ga, 1.10, NOTES.MaT],
+        [NOTES.Ga, 0.45, null], [NOTES.MaT, 0.45, NOTES.Ga], [NOTES.Pa, 0.50, NOTES.MaT],
+        [NOTES.Dha, 0.50, NOTES.Pa], [NOTES.Ni, 0.55, NOTES.Dha], [NOTES.Sa5, 0.75, NOTES.Ni],
+        [NOTES.Re5, 0.65, NOTES.Sa5], [NOTES.Ga5, 1.15, NOTES.Re5], [NOTES.Re5, 0.55, NOTES.Ga5],
+        [NOTES.Sa5, 1.35, NOTES.Re5],
+        [NOTES.Ni, 0.55, NOTES.Sa5], [NOTES.Dha, 0.55, NOTES.Ni], [NOTES.Pa, 0.75, NOTES.Dha],
+        [NOTES.MaT, 0.50, NOTES.Pa], [NOTES.Ga, 0.65, NOTES.MaT], [NOTES.Re, 0.70, NOTES.Ga],
+        [NOTES.Ni3, 0.65, NOTES.Re], [NOTES.Sa, 2.20, NOTES.Ni3]
+      ];
+      let noteIndex = 0;
+      let beatStep = 0;
+
+      function initAudioEngine() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime((volumeSlider.value / 100) * 0.45, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+
+      function startTanpuraDrone() {
+        stopTanpuraDrone();
+        const droneFreqs = [NOTES.Pa3, NOTES.Sa];
+        droneFreqs.forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(340, audioCtx.currentTime);
+          filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.065, audioCtx.currentTime + 1.5);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start();
+          droneOscillators.push({ osc, gain });
+        });
+      }
+
+      function stopTanpuraDrone() {
+        droneOscillators.forEach(({ osc, gain }) => {
+          try {
+            gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+            osc.stop(audioCtx.currentTime + 0.5);
+          } catch (e) {}
+        });
+        droneOscillators = [];
+      }
+
+      function playSanaiNote(freq, duration, slideFrom) {
+        if (!isPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const startFreq = slideFrom || freq;
+
+        const reed1 = audioCtx.createOscillator();
+        const reed2 = audioCtx.createOscillator();
+        reed1.type = 'sawtooth';
+        reed2.type = 'square';
+
+        reed1.frequency.setValueAtTime(startFreq, now);
+        reed2.frequency.setValueAtTime(startFreq * 1.003, now);
+
+        if (slideFrom) {
+          reed1.frequency.exponentialRampToValueAtTime(freq, now + Math.min(0.16, duration * 0.35));
+          reed2.frequency.exponentialRampToValueAtTime(freq * 1.003, now + Math.min(0.16, duration * 0.35));
+        }
+
+        const vibrato = audioCtx.createOscillator();
+        const vibratoGain = audioCtx.createGain();
+        vibrato.frequency.setValueAtTime(5.6, now);
+        vibratoGain.gain.setValueAtTime(0, now);
+        vibratoGain.gain.linearRampToValueAtTime(freq * 0.011, now + 0.25);
+        vibrato.connect(vibratoGain);
+        vibratoGain.connect(reed1.frequency);
+        vibratoGain.connect(reed2.frequency);
+
+        const formant1 = audioCtx.createBiquadFilter();
+        formant1.type = 'bandpass';
+        formant1.frequency.setValueAtTime(1150, now);
+        formant1.Q.setValueAtTime(2.8, now);
+
+        const formant2 = audioCtx.createBiquadFilter();
+        formant2.type = 'bandpass';
+        formant2.frequency.setValueAtTime(2350, now);
+        formant2.Q.setValueAtTime(3.2, now);
+
+        const lowBody = audioCtx.createBiquadFilter();
+        lowBody.type = 'lowpass';
+        lowBody.frequency.setValueAtTime(freq * 3.2, now);
+
+        const reedMix = audioCtx.createGain();
+        reedMix.gain.setValueAtTime(0.55, now);
+        const sqMix = audioCtx.createGain();
+        sqMix.gain.setValueAtTime(0.18, now);
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.exponentialRampToValueAtTime(0.28, now + 0.09);
+        env.gain.setValueAtTime(0.24, now + duration * 0.72);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.14);
+
+        reed1.connect(reedMix);
+        reed2.connect(sqMix);
+
+        reedMix.connect(formant1);
+        reedMix.connect(formant2);
+        reedMix.connect(lowBody);
+        sqMix.connect(formant1);
+
+        formant1.connect(env);
+        formant2.connect(env);
+        lowBody.connect(env);
+        env.connect(masterGain);
+
+        reed1.start(now);
+        reed2.start(now);
+        vibrato.start(now);
+
+        const stopTime = now + duration + 0.18;
+        reed1.stop(stopTime);
+        reed2.stop(stopTime);
+        vibrato.stop(stopTime);
+      }
+
+      function playDuggiPulse(isBass) {
+        if (!isPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        if (isBass) {
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.exponentialRampToValueAtTime(69.3, now + 0.18);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+        } else {
+          osc.frequency.setValueAtTime(415.3, now);
+          osc.frequency.exponentialRampToValueAtTime(277.18, now + 0.09);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        }
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      function scheduleNextSanaiNote() {
+        if (!isPlaying) return;
+        const [freq, dur, slideFrom] = SANAI_PHRASES[noteIndex];
+        playSanaiNote(freq, dur, slideFrom);
+        noteIndex = (noteIndex + 1) % SANAI_PHRASES.length;
+        melodyTimer = setTimeout(scheduleNextSanaiNote, dur * 1000);
+      }
+
+      function scheduleDuggiBeat() {
+        if (!isPlaying) return;
+        const pattern = [true, false, false, true, false, false, false, false];
+        if (pattern[beatStep % pattern.length]) {
+          playDuggiPulse(beatStep % 4 === 0);
+        }
+        beatStep++;
+        rhythmTimer = setTimeout(scheduleDuggiBeat, 360);
+      }
+
+      function setMusicUIState(playing) {
+        if (playing) {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          eqBars.forEach(bar => bar.classList.remove('paused'));
+        } else {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          eqBars.forEach(bar => bar.classList.add('paused'));
+        }
+      }
+
+      function startBuiltInSanai(showNotification = false) {
+        usingCustomAudioFile = false;
+        initAudioEngine();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (audioCtx.state === 'running') {
+          isPlaying = true;
+          startTanpuraDrone();
+          scheduleNextSanaiNote();
+          scheduleDuggiBeat();
+          setMusicUIState(true);
+          if (showNotification) {
+            showToast('Playing auspicious Bengali Biyer Sanai...');
+          }
+        }
+      }
+
+      function startAutoPlayMusic(showNotification = false) {
+        if (isPlaying || userManuallyPaused) return;
+        const targetVol = volumeSlider.value / 100;
+
+        if (activeAudioEl) {
+          activeAudioEl.muted = false;
+          activeAudioEl.volume = targetVol;
+          const playPromise = activeAudioEl.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                usingCustomAudioFile = true;
+                isPlaying = true;
+                setMusicUIState(true);
+                if (showNotification) {
+                  showToast('Playing auspicious Bengali Biyer Sanai...');
+                }
+              })
+              .catch(() => {
+                activeAudioEl.muted = true;
+                activeAudioEl.play()
+                  .then(() => {
+                    usingCustomAudioFile = true;
+                    isPlaying = true;
+                    setMusicUIState(true);
+                    setTimeout(() => {
+                      activeAudioEl.muted = false;
+                      activeAudioEl.volume = targetVol;
+                    }, 150);
+                  })
+                  .catch(() => {
+                    activeAudioEl.muted = false;
+                    initAudioEngine();
+                    if (audioCtx.state === 'running') {
+                      startBuiltInSanai(showNotification);
+                    } else {
+                      audioCtx.resume()
+                        .then(() => startBuiltInSanai(showNotification))
+                        .catch(() => {});
+                    }
+                  });
+              });
+            return;
+          }
+        }
+        startBuiltInSanai(showNotification);
+      }
+
+      function toggleMusic() {
+        if (!isPlaying) {
+          userManuallyPaused = false;
+          startAutoPlayMusic(true);
+        } else {
+          userManuallyPaused = true;
+          if (usingCustomAudioFile && activeAudioEl) {
+            activeAudioEl.pause();
+          }
+          isPlaying = false;
+          clearTimeout(melodyTimer);
+          clearTimeout(rhythmTimer);
+          stopTanpuraDrone();
+          setMusicUIState(false);
+        }
+      }
+
+      musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMusic();
+      });
+
+      function dismissWelcomeCurtain() {
+        if (!welcomeCurtain || welcomeCurtain.classList.contains('hidden')) return;
+        welcomeCurtain.classList.add('is-opening');
+        setTimeout(() => {
+          welcomeCurtain.classList.add('hidden', 'pointer-events-none');
+        }, 1250);
+      }
+
+      if (enterInvitationBtn) {
+        enterInvitationBtn.addEventListener('click', () => {
+          userManuallyPaused = false;
+          startAutoPlayMusic(false);
+          dismissWelcomeCurtain();
+        });
+      }
+
+      // Attempt immediate autoplay on load and window load
+      startAutoPlayMusic(false);
+      window.addEventListener('load', () => startAutoPlayMusic(false), { once: true });
+
+      const autoUnlockEvents = ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'touchmove', 'wheel', 'scroll', 'keydown'];
+      function handleFirstUserInteraction() {
+        if (!isPlaying && !userManuallyPaused) {
+          startAutoPlayMusic(false);
+        }
+        if (isPlaying && activeAudioEl && activeAudioEl.muted) {
+          activeAudioEl.muted = false;
+          activeAudioEl.volume = volumeSlider.value / 100;
+        }
+        if (isPlaying || userManuallyPaused) {
+          autoUnlockEvents.forEach(evt => {
+            window.removeEventListener(evt, handleFirstUserInteraction, true);
+            document.removeEventListener(evt, handleFirstUserInteraction, true);
+          });
+        }
+      }
+      autoUnlockEvents.forEach(evt => {
+        window.addEventListener(evt, handleFirstUserInteraction, { passive: true, capture: true });
+        document.addEventListener(evt, handleFirstUserInteraction, { passive: true, capture: true });
+      });
+
+      volumeSlider.addEventListener('input', (e) => {
+        const vol = e.target.value / 100;
+        if (activeAudioEl) {
+          activeAudioEl.muted = false;
+          activeAudioEl.volume = vol;
+        }
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(vol * 0.45, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 3. Mobile Menu Toggle & Venue Address Copy
+       * ------------------------------------------------------------------- */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      const copyAddressBtn = document.getElementById('copy-address-btn');
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', () => {
+          const fullAddress = 'Celebration Corner, Palbari, C82H+M49, Midnapore, West Bengal 721101';
+          const tempInput = document.createElement('textarea');
+          tempInput.value = fullAddress;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Venue address copied to clipboard!');
+          } catch (err) {
+            showToast('Celebration Corner, Palbari, Midnapore 721101');
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 4. Live Countdown Timer to 11th February, 2027 (7:00 PM IST)
+       * ------------------------------------------------------------------- */
+      const weddingTargetDate = new Date('2027-02-11T19:00:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+      const cdStatus = document.getElementById('countdown-status');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = weddingTargetDate - now;
+
+        if (distance <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          cdStatus.textContent = 'শুভ বিবাহ সম্পন্ন! Celebrating the union of Abhinandan & Mouparna!';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* -------------------------------------------------------------------
+       * 5. Save the Date (.ics Calendar File Generator)
+       * ------------------------------------------------------------------- */
+      const saveDateBtn = document.getElementById('save-date-btn');
+      saveDateBtn.addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Abhinandan & Mouparna Wedding//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          'DTSTART:20270211T040000Z',
+          'DTEND:20270211T173000Z',
+          'SUMMARY:শুভ বিবাহ | Abhinandan & Mouparna Wedding',
+          'DESCRIPTION:You are cordially invited to the auspicious Bengali wedding of Abhinandan & Mouparna at Celebration Corner, Palbari, Midnapore.',
+          'LOCATION:Celebration Corner, Palbari, C82H+M49, Midnapore, West Bengal 721101',
+          'STATUS:CONFIRMED',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Abhinandan_Mouparna_Wedding_11Feb2027.ics');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast('Calendar invite downloaded for 11th February, 2027!');
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. Scroll Reveal Intersection Observer
+       * ------------------------------------------------------------------- */
+      const revealSections = document.querySelectorAll('.reveal-section');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealSections.forEach((sec) => revealObserver.observe(sec));
+
+      /* -------------------------------------------------------------------
+       * 7. Ambient Floating Marigold Petals Canvas Animation
+       * ------------------------------------------------------------------- */
+      const canvas = document.getElementById('marigold-canvas');
+      const ctx = canvas.getContext('2d');
+      let petals = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const PETAL_COLORS = [
+        'rgba(230, 157, 0, 0.45)',
+        'rgba(212, 175, 55, 0.42)',
+        'rgba(196, 30, 30, 0.25)',
+        'rgba(244, 180, 26, 0.40)'
+      ];
+
+      function createPetals() {
+        const count = window.innerWidth < 640 ? 14 : 24;
+        petals = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: 4 + Math.random() * 5,
+          speedY: 0.35 + Math.random() * 0.65,
+          speedX: (Math.random() - 0.5) * 0.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.02,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+        }));
+      }
+      createPetals();
+
+      function animatePetals() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        petals.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.25;
+          p.angle += p.spin;
+
+          if (p.y > canvas.height + 10) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x > canvas.width + 10) p.x = -10;
+          if (p.x < -10) p.x = canvas.width + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(animatePetals);
+      }
+
+      animatePetals();
+    });
+  </script>
+</body>
+</html>
